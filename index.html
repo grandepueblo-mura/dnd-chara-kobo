@@ -269,6 +269,20 @@
   .profbox .src{color:var(--muted);font-size:11.5px}
   .profbox #toolChoices label{font-size:12px}
   .profbox #toolChoices .row{margin-bottom:0}
+  .eqline{display:grid;grid-template-columns:5.5em 1fr;gap:8px;align-items:start;margin-bottom:8px}
+  .eqline .eqn{font-size:12px;color:var(--muted);padding-top:9px}
+  .eqline .eqsel{display:flex;flex-direction:column;gap:6px}
+  .eqline .eqfix{font-size:13px;padding-top:8px;line-height:1.6}
+  .eqpick{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+  .wview .w{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px dotted var(--line-soft);padding:5px 0}
+  .wview .wd{font-family:var(--mono);color:var(--muted);font-size:12.5px}
+  .invlist .ig{margin-bottom:10px}
+  .invlist .ih{font-weight:700;font-size:13px;color:var(--violet);margin-bottom:4px}
+  .invlist ul{list-style:none;margin:0;padding:0;columns:2;column-gap:18px;font-size:13px;line-height:1.75}
+  .invlist li{break-inside:avoid}
+  .invlist li .q{color:var(--muted);font-family:var(--mono);margin-left:4px}
+  .invlist li .nt{color:var(--muted);font-size:11.5px}
+  @media(max-width:560px){.invlist ul{columns:1}}
   .l1chips{display:flex;flex-wrap:wrap;gap:6px}
   .l1chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 4px;border:1px solid var(--line-soft);border-radius:16px;background:#fffdf8;font-size:12.5px;font-weight:700;cursor:help}
   .l1chip img{width:20px;height:20px;border-radius:4px}
@@ -346,7 +360,11 @@
   #printSheet .s-c2 .hd span{font-size:7.5px;color:#444;margin-right:1.5mm}
   #printSheet .s-c2 .ds{font-size:8px;line-height:1.5}
   #printSheet .s-equip{border:1.2px solid #141414;border-radius:2.5mm;padding:2.5mm 3mm 1.5mm;display:flex;flex-direction:column}
-  #printSheet .s-equip ul{list-style:none;margin:0;padding:0;column-count:2;column-gap:3mm;font-size:9px;line-height:1.55;flex:1}
+  #printSheet .s-eqbody{flex:1}
+  #printSheet .s-eqg{margin-bottom:1.4mm;break-inside:avoid}
+  #printSheet .s-eqh{font-size:7.5px;font-weight:700;color:#333;border-bottom:1px solid #bbb;margin-bottom:.6mm;letter-spacing:.05em}
+  #printSheet .s-equip ul{list-style:none;margin:0;padding:0;column-count:2;column-gap:3mm;font-size:8.8px;line-height:1.45}
+  #printSheet .s-equip ul.one{column-count:1}
   #printSheet .s-equip li{break-inside:avoid;padding-left:3mm;text-indent:-3mm}
   #printSheet .s-equip li:before{content:'◆ ';font-size:6px;vertical-align:1px}
   #printSheet .s-prose{border:1.4px solid #141414;border-radius:3mm;padding:3mm 4mm;flex:1 1 auto;min-height:0;overflow:hidden;column-count:2;column-gap:6mm;column-rule:1px solid #ccc;column-fill:auto;font-size:9.2px;line-height:1.55}
@@ -354,6 +372,25 @@
   #printSheet .s-prose h3:first-child,#printSheet .s-flow h3:first-child{margin-top:0}
   #printSheet .s-prose p,#printSheet .s-flow p{margin:0 0 1mm;text-indent:0}
   #printSheet .s-prose p b,#printSheet .s-flow p b{font-style:italic}
+  #printSheet .s-spsec{break-inside:avoid}
+  #printSheet .s-spbox{display:grid;grid-template-columns:1fr .8fr 1fr;gap:1.5mm;margin:1mm 0 1.5mm;text-align:center}
+  #printSheet .s-spbox div{border:1.1px solid #141414;border-radius:2mm;padding:.8mm .5mm}
+  #printSheet .s-spbox b{display:block;font-size:11px;font-style:normal}
+  #printSheet .s-spbox span{display:block;font-size:6.8px;color:#444}
+  #printSheet .s-slots{display:flex;flex-wrap:wrap;gap:1mm 3mm;align-items:center;font-size:8.6px;margin-bottom:1.2mm}
+  #printSheet .s-slots b{font-style:normal}
+  #printSheet .s-slots i{font-style:normal;letter-spacing:.5px}
+  #printSheet .s-slots em{font-style:normal;font-size:7px;color:#555}
+  #printSheet .s-prose p.s-spl{margin:0 0 .8mm}
+  #printSheet .s-prose p.s-spl b{font-style:normal;display:inline-block;min-width:13mm;margin-right:1mm;border-bottom:1px solid #bbb}
+  #printSheet .s-spn{font-size:7.2px;color:#444;margin:.5mm 0 1mm}
+  #printSheet .s-sptab{column-span:all;margin-bottom:4mm}
+  #printSheet .s-sptab table{width:100%;border-collapse:collapse;font-size:8.2px;line-height:1.35}
+  #printSheet .s-sptab th{background:#eee;font-weight:700;padding:.8mm 1mm;font-size:7.5px;white-space:nowrap}
+  #printSheet .s-sptab td{padding:.7mm 1mm;border-bottom:1px dotted #bbb;text-align:center;vertical-align:top}
+  #printSheet .s-sptab .l{text-align:left}
+  #printSheet .s-sptab td .w{display:block;font-size:6.8px;color:#666}
+  #printSheet .s-sptab tr.lv td{text-align:left;font-weight:700;background:#f4f4f4;border-bottom:1px solid #999;padding-top:1.2mm}
   #printSheet .s-prose .big{text-align:center;font-weight:700;font-size:10.5px;margin-top:1.5mm}
   #printSheet .s-foot{display:flex;justify-content:space-between;font-size:7px;color:#666;margin-top:1.5mm;flex:0 0 auto}
   #printSheet .pg.s2{height:auto;min-height:297mm;overflow:visible}
@@ -499,8 +536,11 @@
     </section>
 
     <section class="card">
-      <p class="eyebrow">Step 5</p><h2>防具・武器</h2>
-      <div class="row c2">
+      <p class="eyebrow">Step 5</p><h2>初期装備</h2>
+      <p class="hint help">PHB の「クラスの初期装備」から選びます。(a)(b) のどちらかを選ぶ行と、「任意の単純武器1つ」のように種類の中から選ぶ欄があります。「要習熟」の物は、習熟している時だけ選べます。背景の装備と所持金は自動で加わります。<br>鎧・盾・武器・持ち物はここで選んだ物で決まります（自由には足せません）。</p>
+      <div id="equipChoices"></div>
+      <div class="hint" id="equipBg" style="margin-top:6px"></div>
+      <div class="row c2" id="armorRow" style="display:none">
         <div class="field"><label for="armor">鎧</label><select id="armor"></select></div>
         <div class="field"><label style="margin-bottom:8px">盾</label>
           <label class="sk" style="padding:0"><input type="checkbox" id="shield" style="width:17px;height:17px;accent-color:var(--violet);margin-right:8px"> シールド（AC +2）<span id="shieldProf" class="npwarn"></span></label>
@@ -514,10 +554,13 @@
       </div>
       <p class="hint help" id="hpHint">HP・AC・速度はルールに基づき自動計算されます（クラス・鎧・能力値から）。</p>
       <h3 class="subh">武器</h3>
+      <div class="wlist wview" id="wpnView"></div>
+      <div id="wpnOld" style="display:none">
 
       <p class="hint help">使う武器を選びます。攻撃（命中に足す数字）とダメージは、能力値から自動で計算されます。妙技の武器は【筋力】と【敏捷力】の高い方、遠隔武器は【敏捷力】を使います。<br><span style="color:#2f7a3d">緑</span>は習熟している武器、<span style="color:#b23a3a">赤</span>は習熟していない武器です（攻撃に習熟ボーナスが付きません）。</p>
       <div id="wpnList"></div>
       <button class="ghost" id="btnAddWpn" style="margin-top:4px">＋ 武器を追加</button>
+      </div>
     </section>
 
     <section class="card" id="spellCard" style="display:none">
@@ -531,7 +574,9 @@
 
     <section class="card">
       <p class="eyebrow">Step 8</p><h2>所持アイテム</h2>
-      <p class="hint help">冒険に持っていく道具を選びます。迷ったら、クラスに合った「装備品パック」を1つ選ぶと、冒険の基本的な道具がまとめて手に入ります。光源（たいまつなど）とロープ、保存食があると安心です。</p>
+      <p class="hint help">Step 5 で選んだ初期装備と、背景の装備がここに並びます（装備品パックは中身に分けて表示）。マウスを乗せると説明が出ます。</p>
+      <div id="invList" class="invlist"></div>
+      <div id="gearOld" style="display:none">
       <input type="text" id="gearFilter" placeholder="アイテム名で絞り込み" style="margin-bottom:10px">
       <div id="gearPicker" class="spellpick gearpick"></div>
       <div class="customgear">
@@ -543,6 +588,7 @@
           <input type="text" id="cgNote" placeholder="説明（任意）">
           <button type="button" class="ghost" id="cgAdd">追加</button>
         </div>
+      </div>
       </div>
       <div class="hint" id="gearCount" style="margin-top:8px"></div>
     </section>
@@ -1520,7 +1566,7 @@ function derive(m){
     if(m.fstyle==='archery'&&w.ranged) atk+=2;                                  // 戦闘スタイル：アーチェリー
     const dmg=w.dice+(dm!==0?sgn(dm):'');
     const vers = w.vers? (w.vers+(dm!==0?sgn(dm):'')) : '';
-    return {name:w.custom?w.name:w.jp, dice:w.dice, dtype:w.dtype, ab, atk, dmg, vers, prof:wp};
+    return {name:w.custom?w.name:w.jp, dice:w.dice, dtype:w.dtype, ab, atk, dmg, vers, prof:wp, qty:w.qty||1};
   });
   return {p,md,saves,skills,acAuto,pp,spell,weapons,armor:ar,speed:m.speed};
 }
@@ -1577,7 +1623,7 @@ function buildFoundryActor(m){
   ci.system.hd={denomination:'d'+cls.hd,spent:0,additional:''}; ci.system.startingEquipment=[];
   items.push(ci);
   m.weapons.forEach(w=>{
-    const it=_clone(TPL_WEAPON); it._id=fvttId(); it.name=w.custom?(w.name||'武器'):w.jp; it.img='icons/svg/sword.svg';
+    const it=_clone(TPL_WEAPON); it._id=fvttId(); it.name=w.custom?(w.name||'武器'):w.jp; it.img='icons/svg/sword.svg'; it.system.quantity=Math.max(1,w.qty||1);
     const dm=(w.dice||'').match(/(\d+)d(\d+)/), vm=(w.vers||'').match(/(\d+)d(\d+)/), dt=FVTT_DMG[w.dtype]||'', isR=!!w.ranged;
     it.system.damage.base.number=dm?+dm[1]:null; it.system.damage.base.denomination=dm?+dm[2]:null; it.system.damage.base.types=dt?[dt]:[];
     if(vm){it.system.damage.versatile.number=+vm[1];it.system.damage.versatile.denomination=+vm[2];}
@@ -2628,9 +2674,10 @@ function updateGearCount(){
 }
 function gearChosenList(){
   const out=[]; chosenGear.forEach((qty,jp)=>{const g=GEAR_BY_JP[jp]; if(g)out.push({...g,qty:Math.max(1,qty|0)});});
-  customGear.forEach(g=>out.push({n:g.n,qty:Math.max(1,g.qty|0),note:g.note||'',custom:true,t:'loot',img:'icons/svg/item-bag.svg',
-    sys:{description:{value:g.note?'<p>'+esc(g.note)+'</p>':'',chat:''},quantity:Math.max(1,g.qty|0),weight:{value:0,units:'lb'},
-      price:{value:0,denomination:'gp'},rarity:'',identified:true}}));
+  customGear.forEach(g=>{ const G=g.gearOf&&GEAR_BY_JP[g.gearOf]; if(G){ out.push({...G,qty:Math.max(1,g.qty|0),note:g.note||''}); return; }
+    out.push({n:g.n,qty:Math.max(1,g.qty|0),note:g.note||'',custom:true,t:'loot',img:'icons/svg/item-bag.svg',
+    sys:{description:{value:(g.note||g.desc)?'<p>'+esc([g.note,g.desc].filter(Boolean).join('。'))+'</p>':'',chat:''},quantity:Math.max(1,g.qty|0),weight:{value:0,units:'lb'},
+      price:{value:0,denomination:'gp'},rarity:'',identified:true}}); });
   return out;
 }
 
@@ -2839,6 +2886,7 @@ function applySkillRules(){
 function recompute(){
   scheduleAutosave();
   syncRaceUI();
+  applyEquip();
   refreshDropdowns();
   renderClassChoices();
   applySkillRules();
@@ -2903,6 +2951,7 @@ function recompute(){
   let mini='<span>受動知覚 <b>'+D.pp+'</b></span><span>移動 <b>'+speedText(mFt($('speed').value))+'</b></span>'
     +($('subrace').value!=='—'?'<span>サイズ <b>'+sizeOf($('subrace').value)+'</b></span>':'');   // 自動計算を入れた後の欄から
   $('pvMini').innerHTML=mini;
+  renderEquipViews(D);
   $('pvAbils').innerHTML=ABIL.map(a=>'<div class="g"><span class="an">'+a.sj+'</span><span class="gv">'+sgn(mod(scores[a.k]))+'</span><span class="sc">'+scores[a.k]+'</span></div>').join('');
   $('pvSaves').innerHTML=ABIL.map(a=>{ const pr=cls2.sv.includes(a.k); return '<div class="g'+(pr?' pr':'')+'"><span>'+(pr?'<span class="dot">●</span>':'')+a.sj+'</span><span class="gv">'+sgn(D.saves[a.k])+'</span></div>'; }).join('');
   { const sec=$('pvSpellSec'), rs=raceSpellList(level); sec.hidden=!(D.spell||rs.length); let h='';
@@ -2987,6 +3036,10 @@ function bindAll(){
   $('race').addEventListener('change',()=>{ setRace($('race').value); $('subrace').dispatchEvent(new Event('change',{bubbles:true})); recompute(); });
   ['rc_dragon','rc_cantrip','rc_lang','rc_tool'].forEach(id=>{ $(id).addEventListener('change',recompute); $(id).addEventListener('input',recompute); });
   $('cgAdd').addEventListener('click',addCustomGear);
+  $('equipChoices').addEventListener('change',e=>{ const el=e.target; const cls=$('cls').value;
+    if(el.dataset.eq!=null){ equipSel[cls+':'+el.dataset.eq]=+el.value; _eqSig=null; recompute(); }
+    else if(el.dataset.eqp){ equipSel[el.dataset.eqp]=el.value; recompute(); } });
+  ['cp','sp','ep','gp','pp'].forEach(id=>{ $(id).readOnly=true; $(id).title='所持金は背景で決まります'; });
   $('toolChoices').addEventListener('change',e=>{ const el=e.target; if(!el.dataset||!el.dataset.tc) return; toolSel[el.id]=el.value; recompute(); });
   ['cgName','cgNote'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); addCustomGear(); } }));
   $('customList').addEventListener('input',e=>{ const r=e.target.closest('.cg-item'); if(!r) return; const g=customGear[+r.dataset.i]; if(!g) return;
@@ -3194,7 +3247,7 @@ function buildDmConsolePc(m){
     (bg&&bg.jp!=='—')?'■背景（'+bg.jp+'）：習熟 '+bg.skills.map(j=>'〈'+j+'〉').join(''):'',
     '■'+cls.jp+' '+m.level+'レベル'+(SUB?'（'+SUB.n+'）':''), ...feats]);
   // 装備
-  const wpn=D.weapons.map(w=>'・'+(w.name||'武器')+'　攻撃'+sgn(w.atk)+'　'+w.dmg+(w.dtype?' '+w.dtype:'')+(w.vers?'（両手 '+w.vers+'）':''));
+  const wpn=D.weapons.map(w=>'・'+(w.name||'武器')+((w.qty||1)>1?'×'+w.qty:'')+'　攻撃'+sgn(w.atk)+'　'+w.dmg+(w.dtype?' '+w.dtype:'')+(w.vers?'（両手 '+w.vers+'）':''));
   const coins=[['PP',X.pp],['GP',X.gp],['EP',X.ep],['SP',X.sp],['CP',X.cp]].filter(c=>+c[1]>0).map(c=>c[0]+' '+c[1]).join(' ');
   const equipment=lines(['鎧：'+m.armor+(m.shield?'＋盾':''),
     wpn.length?'武器：\n'+wpn.join('\n'):'',
@@ -3225,11 +3278,13 @@ function buildDmConsolePc(m){
   const spell_list=(D.spell?(m.spells||[]).map(s=>spOne(s)):[]).concat(rsp.map(s=>spOne(s,{race:true,note:raceSpellNote(s)})));
   // 装備の一覧（DMコンソールで装備資料にリンクする。key は ITEM_ID と同じ）
   const equipment_list=[
-    ...(m.armor&&m.armor!=='なし'?[{key:itemKey(m.armor),name:m.armor,kind:'armor'}]:[]),
-    ...(m.shield?[{key:'shield',name:'シールド',kind:'shield'}]:[]),
-    ...D.weapons.map((w,i)=>Object.assign({key:m.weapons[i].custom?'':itemKey(m.weapons[i].jp),name:w.name||'武器',kind:'weapon',attack:w.atk,damage:w.dmg},
-      w.dtype?{dtype:w.dtype}:{},w.vers?{versatile:w.vers}:{})),
-    ...(m.gear||[]).map(g=>Object.assign({key:itemKey(g.n),name:g.n.replace(/･/g,'・'),kind:'gear'},(g.qty||1)>1?{qty:g.qty}:{},g.note?{note:g.note}:{})),
+    ...(m.armor&&m.armor!=='なし'?[{key:itemKey(m.armor),name:m.armor,kind:'armor',group:'鎧・盾'}]:[]),
+    ...(m.shield?[{key:'shield',name:'シールド',kind:'shield',group:'鎧・盾'}]:[]),
+    ...D.weapons.map((w,i)=>Object.assign({key:m.weapons[i].custom?'':itemKey(m.weapons[i].jp),name:w.name||'武器',kind:'weapon',group:'武器・矢弾',attack:w.atk,damage:w.dmg},
+      (w.qty||1)>1?{qty:w.qty}:{},w.dtype?{dtype:w.dtype}:{},w.vers?{versatile:w.vers}:{})),
+    // 持ち物：初期装備の出どころごとに分類（矢・ボルト・矢筒は武器の所へ）。名前は読みやすい形（「麻のロープ（15m）」など）
+    ...(window._equipItems||[]).map(it=>Object.assign({key:it.gear?itemKey(it.n):'',name:(it.n==='保存食 (1日分)'?'保存食（1日分）':(EQ_DISP[it.n]||it.n).replace(/･/g,'・')),kind:'gear',group:isAmmo(it.n)?'武器・矢弾':eqGroupTitle(it.src)},
+      (it.qty||1)>1?{qty:it.qty}:{},it.note?{note:it.note}:{})),
   ];
   // メモ（人物像など）
   const notes=lines([m.memo,
@@ -3331,11 +3386,9 @@ function buildSheet(){
   h+='<div class="s-hp"><div class="mx">最大ヒット・ポイント<b>'+m.hp+'</b></div><div class="l">現在ヒット・ポイント</div></div>';
   h+='<div class="s-c2"><div><div class="hd"><span>計</span>'+m.level+'d'+cls.hd+'</div><div class="l" style="margin-top:3mm">ヒット・ダイス</div></div>'
     +'<div><div class="ds">成功 ○─○─○<br>失敗 ○─○─○</div><div class="l">死亡セーヴ</div></div></div>';
-  h+='</div><div class="s-equip"><ul>';
-  const eq=[]; if(ar.jp!=='なし') eq.push(ar.jp+(stealthDis?'*':'')); if(m.shield) eq.push('シールド');
-  m.weapons.forEach(w=>eq.push(w.custom?(w.name||'武器'):w.jp));
-  (m.gear||[]).forEach(g=>eq.push(g.n+((g.qty||1)>1?' ×'+g.qty:'')+(g.note?'（'+g.note+'）':'')));
-  h+=eq.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(stealthDis?'<div class="s-note">* この鎧を着用している間、君の【敏捷力】〈隠密〉判定に不利がつく。</div>':'')+'<div class="s-cap">装備</div></div></div>';
+  h+='</div><div class="s-equip"><div class="s-eqbody">';
+  h+=equipGroups(m).map(([hd,arr])=>'<div class="s-eqg"><div class="s-eqh">'+esc(hd)+'</div><ul'+(arr.length<=2?' class="one"':'')+'>'+arr.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+  h+='</div>'+(stealthDis?'<div class="s-note">* この鎧を着用している間、君の【敏捷力】〈隠密〉判定に不利がつく。</div>':'')+'<div class="s-cap">装備</div></div></div>';
   // 習熟・言語・攻撃・呪文（2段組みの文章）
   let pr='<h3>習熟</h3><p>君は以下の習熟を持つ。</p>'
     +'<p><b>セーヴィング・スロー</b>：'+cls.sv.map(abJ).join('')+'（左のリストで●の印）。</p>'
@@ -3347,27 +3400,48 @@ function buildSheet(){
   pr+='<h3>攻撃</h3><p>君は以下の武器で攻撃を行なえる。</p>'+m.weapons.map((w,i)=>attackProse(w,D.weapons[i])).join('');
   if(m.ancestry){ const a=m.ancestry; pr+='<p><b>ブレス攻撃</b>：アクションとして、'+esc(BREATH_SHAPE[a.shape])+'に［'+esc(a.dmgJp)+'］のエネルギーを吐く。範囲内のクリーチャーは難易度'+(8+D.md('con')+D.p)
     +'の'+abJ(a.save)+'セーヴィング・スローを行ない、失敗すると'+breathDice(m.level)+'、成功すれば半分のダメージを受ける。小休憩か大休憩で再び使える。</p>'; }
-  if(D.spell){
-    const sp=m.spells||[], nmS=x=>esc(x.n.replace(/･/g,'・'))+(x.always?'★':'')+((x.sys.properties||[]).includes('concentration')?'（集中）':'')+((x.sys.properties||[]).includes('ritual')?'（儀式）':'');
-    const c0=sp.filter(x=>spLv(x)===0), cl=sp.filter(x=>spLv(x)>0), ci=casterInfo();
-    pr+='<h3>呪文発動</h3><p>君の呪文発動能力値は'+abJ(D.spell.ab)+'である。クリーチャーが君の呪文に抵抗するときのセーヴ難易度は'+D.spell.dc+'。呪文攻撃ではヒットしたか否かを決めるために1d20 '+sgnJ(D.spell.atk)+'をロールする。</p>';
-    if(D.spell.pact) pr+='<p><b>呪文スロット</b>：'+D.spell.pact.lv+'レベルの呪文スロットが'+D.spell.pact.n+'つ（小休憩か大休憩で回復）。'+'❑'.repeat(D.spell.pact.n)+'</p>';
-    else if(D.spell.slots) pr+='<p><b>呪文スロット</b>：'+D.spell.slots.map((n,i)=>n?(i+1)+'レベル '+'❑'.repeat(n):'').filter(Boolean).join('　')+'（大休憩で回復）</p>';
-    if(c0.length) pr+='<p><b>初級呪文</b>：'+c0.map(nmS).join('、')+'（呪文スロットを使わずに何度でも発動できる）</p>';
-    if(cl.length) pr+='<p><b>'+esc(ci?ci.label:'呪文')+'</b>：'+cl.map(x=>spLv(x)+'Lv '+nmS(x)).join('、')+'</p>';
-    if(sp.some(x=>x.always)) pr+='<p style="font-size:8px">★＝領域・起源などでいつも準備している呪文。</p>';
-    pr+='<div class="big">呪文セーヴ難易度 ＝ '+D.spell.dc+'<br>呪文攻撃ロール ＝ 1d20 '+sgnJ(D.spell.atk)+'</div>';
-  }
   const rsp=m.raceSpells||[];
-  if(rsp.length){ const ab=rsp[0].rab;
-    pr+='<h3>種族の魔法</h3><p>'+esc(rsp[0].why)+'：'+rsp.map(x=>esc(x.n.replace(/･/g,'・'))+'（'+esc(raceSpellNote(x))+'）').join('、')+'。呪文発動能力値は'+abJ(ab)+'（セーヴ難易度'+(8+D.p+D.md(ab))+'、呪文攻撃 1d20 '+sgnJ(D.p+D.md(ab))+'）。</p>'; }
+  if(D.spell||rsp.length){
+    pr+='<div class="s-spsec"><h3>呪文発動</h3>';
+    if(D.spell){
+      const sp=m.spells||[], ci=casterInfo(), byLv={};
+      sp.forEach(x=>(byLv[spLv(x)]=byLv[spLv(x)]||[]).push(x));
+      pr+='<div class="s-spbox"><div><b>'+abJ(D.spell.ab)+'</b><span>呪文発動能力値</span></div><div><b>'+D.spell.dc+'</b><span>セーヴ難易度</span></div><div><b>1d20 '+sgnJ(D.spell.atk)+'</b><span>呪文攻撃ロール</span></div></div>';
+      const sl=D.spell.pact?[[D.spell.pact.lv,D.spell.pact.n]]:(D.spell.slots||[]).map((n,i)=>[i+1,n]).filter(x=>x[1]);
+      if(sl.length) pr+='<div class="s-slots"><b>呪文スロット</b>'+sl.map(([lv,n])=>'<span>'+lv+'レベル <i>'+'❑'.repeat(n)+'</i></span>').join('')+'<em>'+(D.spell.pact?'小休憩か大休憩で回復':'大休憩で回復')+'</em></div>';
+      Object.keys(byLv).map(Number).sort((x,y)=>x-y).forEach(L=>{
+        pr+='<p class="s-spl"><b>'+(L===0?'初級呪文':L+'レベル')+'</b>'+byLv[L].map(x=>esc(x.n.replace(/･/g,'・'))+(x.always?'★':'')).join('、')+'</p>'; });
+      if(sp.some(x=>x.always)) pr+='<p class="s-spn">★＝領域・契約相手などでいつも準備している呪文（数に含めない）</p>';
+    }
+    if(rsp.length){ const ab=rsp[0].rab;
+      pr+='<p class="s-spl"><b>種族の魔法</b>'+rsp.map(x=>esc(x.n.replace(/･/g,'・'))+'（'+esc(raceSpellNote(x))+'）').join('、')+'<br><span class="s-spn">'+esc(rsp[0].why)+'・呪文発動能力値'+abJ(ab)+'・セーヴ難易度'+(8+D.p+D.md(ab))+'・攻撃 1d20 '+sgnJ(D.p+D.md(ab))+'</span></p>'; }
+    pr+='<p class="s-spn">射程・持続時間などは2ページ目の「呪文表」へ。</p></div>';
+  }
   h+='<div class="s-prose">'+pr+'</div></div></div>'+foot(1)+'</div>';
   P.push(h);
   // ===== 2ページ目：クラス・種族・背景・人物（2段組みの文章） =====
   const fst=m.fstyle?(()=>{const ch=(L1c.choices||[]).find(c=>c.id==='fstyle'),o=ch&&ch.opts.find(x=>x[0]===m.fstyle);return o?{n:'戦闘スタイル：'+o[1],d:o[2]}:null;})():null;
   const cf=[...l1Feats(m.cls,m.subclass,m.level).map(f=>({n:f.n,d:f.d+(f.n==='祖先の竜'&&m.l1.dragonJp?'（'+m.l1.dragonJp+'）':'')+(f.n==='得意な敵'&&m.l1.favored?'（'+m.l1.favored+'）':'')+(f.n==='天然探検家'&&m.l1.terrain?'（'+m.l1.terrain+'）':''),lv:f.lv||1})),
     ...(m.choiceFeats||[]).filter(f=>!f.n.startsWith('戦闘スタイル')).map(f=>({n:f.n,d:f.d,lv:f.lv||1})), ...(fst?[{n:fst.n,d:fst.d,lv:1}]:[])];
-  let fl='<h3>'+esc(cls.jp)+(SUB.n?'（'+esc(SUB.n)+'）':'')+'</h3>';
+  let fl='';
+  { const rows=[...(m.spells||[]).map(x=>({x,tag:x.always?'常時準備':''})),...(m.raceSpells||[]).map(x=>({x,tag:'種族・'+raceSpellNote(x)}))];
+    if(rows.length){
+      const shortR=t=>String(t||'').replace(/\(\d+(\.\d+)?フィート\)|\(\d+フィート\)/g,'').replace(/（\d+フィート）/g,'');
+      const shortC=t=>String(t||'').replace(/物質\(.*?\)$/,'物質').replace(/物質（.*?）$/,'物質').replace(/音声/g,'音').replace(/動作/g,'動').replace(/物質/g,'物').replace(/、/g,'・');
+      const byLv={}; rows.forEach(r=>(byLv[spLv(r.x)]=byLv[spLv(r.x)]||[]).push(r));
+      const slotOf=L=>{ if(!D.spell||L===0) return ''; if(D.spell.pact) return L===Math.min(...Object.keys(byLv).map(Number).filter(v=>v>0))?'協約魔法のスロット（'+D.spell.pact.lv+'レベル） '+'❑'.repeat(D.spell.pact.n)+'（小休憩で回復）':''; const n=(D.spell.slots||[])[L-1]; return n?'スロット '+'❑'.repeat(n):''; };
+      let t='<div class="s-sptab"><h3>呪文表</h3><table><tr><th class="l">呪文</th><th>系統</th><th>発動時間</th><th>射程</th><th>持続時間</th><th>構成要素</th><th>メモ</th></tr>';
+      Object.keys(byLv).map(Number).sort((a,b)=>a-b).forEach(L=>{
+        t+='<tr class="lv"><td colspan="7">'+(L===0?'初級呪文（呪文スロットを使わずに何度でも）':L+'レベル呪文　'+slotOf(L))+'</td></tr>';
+        byLv[L].sort((a,b)=>a.x.n.localeCompare(b.x.n,'ja')).forEach(({x,tag})=>{
+          const P2=PHB_SPELL[x.n]||(typeof PHB_SPELL2!=='undefined'&&PHB_SPELL2[x.n])||null, pr2=x.sys.properties||[];
+          const sch=P2?String(P2[0]).split('、').pop():'', dur=P2?P2[4]:'', conc=pr2.includes('concentration')||/集中/.test(dur);
+          const memo=[conc?'集中':'',pr2.includes('ritual')?'儀式':'',tag].filter(Boolean).join('・');
+          t+='<tr><td class="l"><b>'+esc(x.n.replace(/･/g,'・'))+'</b>'+(x.w&&x.w!==x.n?'<span class="w">'+esc(x.w)+'</span>':'')+'</td><td>'+esc(sch)+'</td><td>'+esc(P2?P2[1]:'')+'</td><td>'+esc(shortR(P2?P2[2]:''))+'</td><td>'+esc(String(dur).replace(/^(精神)?集中、/,''))+'</td><td>'+esc(shortC(P2?P2[3]:''))+'</td><td>'+esc(memo)+'</td></tr>'; });
+      });
+      fl+=t+'</table><div class="s-spn">構成要素：音＝音声、動＝動作、物＝物質。集中＝精神集中が要る（ほかの集中の呪文を使うと切れる）。儀式＝儀式としても発動できる。</div></div>';
+    } }
+  fl+='<h3>'+esc(cls.jp)+(SUB.n?'（'+esc(SUB.n)+'）':'')+'</h3>';
   fl+='<p>'+esc((CLASS_DESC[m.cls]||'').split('\n')[1]||'')+'</p><p>君は'+esc(cls.jp)+'というクラスから以下の特徴を得ている。</p>';
   fl+=cf.map(f=>'<p><b>'+esc(f.n)+'</b>'+(f.lv>1?'（'+f.lv+'レベル）':'')+'：'+esc(f.d)+'</p>').join('');
   if(race){
@@ -3409,10 +3483,10 @@ const STATE_SKIP=new Set(['gearFilter','spellFilter','importFile','cgName','cgQt
 function makerState(withImages){
   const fields={}, checks={};
   document.querySelectorAll('main input[id], main select[id], main textarea[id]').forEach(el=>{
-    if(STATE_SKIP.has(el.id)||el.type==='file'||/^(l1_|wpick_|tc_)/.test(el.id)) return;
+    if(STATE_SKIP.has(el.id)||el.type==='file'||/^(l1_|wpick_|tc_|eq_|eqp_)/.test(el.id)) return;
     if(el.type==='checkbox') checks[el.id]=el.checked; else fields[el.id]=el.value;
   });
-  const st={v:2,fields,checks,l1sel:_l1sel,touched,weapons,spells:[...chosenSpells],gear:[...chosenGear],customGear,toolSel};
+  const st={v:2,fields,checks,l1sel:_l1sel,touched,weapons,spells:[...chosenSpells],gear:[...chosenGear],customGear,toolSel,equipSel};
   if(withImages) st.images={portrait:images.portrait&&{name:images.portrait.name,data:images.portrait.dataURI},
                             token:images.token&&{name:images.token.name,data:images.token.dataURI}};
   return st;
@@ -3430,7 +3504,7 @@ function applyMakerState(st){
   if((st.v||1)<2&&F.speed) F.speed=String(ftM(F.speed));             // v1 は移動速度を ft で持っていた
   const setF=()=>{ Object.entries(F).forEach(([id,v])=>{ const el=$(id); if(el&&el.type!=='checkbox'&&el.type!=='file') el.value=v; });
                    Object.entries(C).forEach(([id,v])=>{ const el=$(id); if(el) el.checked=!!v; }); };
-  _l1sel=Object.fromEntries(Object.entries(st.l1sel||{}).map(([k,v])=>[k,renameSpell(v)])); _l1sig=null; _spellSig=null; toolSel=Object.assign({},st.toolSel||{}); _toolSig=null;
+  _l1sel=Object.fromEntries(Object.entries(st.l1sel||{}).map(([k,v])=>[k,renameSpell(v)])); _l1sig=null; _spellSig=null; toolSel=Object.assign({},st.toolSel||{}); _toolSig=null; equipSel=Object.assign({},st.equipSel||{}); _eqSig=null;
   setF(); recompute();                              // まずクラス・種族・レベルで画面を組み立てる
   touched=Object.assign({hp:false,ac:false,speed:false},st.touched||{});
   weapons=(st.weapons||[]).map(w=>Object.assign({},w)); renderWeapons();
@@ -3531,9 +3605,218 @@ function initAutosave(){
 }
 initAutosave();                                     // 起動処理（init）の後、ここで1回だけ
 
+/* ===== 初期装備（PHB 第3章 各クラスの「装備品」、第4章 各背景の「装備」、第5章「装備品パック」） =====
+   品目の書き方：'w:武器*数'、'a:鎧'、'shield'、'g:装備（GEAR の名前）*数|説明'、'x:一覧に無い品*数|説明'、
+   'pick:simple|simpleMelee|martial|martialMelee|instrument'（種類の中から選ぶ）、'tool:枠id'（「道具・楽器・言語」で選んだ物）。
+   選択肢の3つ目 req：'heavy'＝重装鎧に習熟している時だけ、'martial'＝軍用武器に習熟している時だけ（PHB の「要習熟」） */
+var EQ_PACKS={
+  '僧侶パック':[['背負い袋'],['毛布'],['ろうそく',10],['ほくち箱'],['x:寄付金箱'],['x:お香',2],['x:香炉'],['x:僧服'],['保存食 (1日分)',2],['水袋']],
+  '探険家パック':[['背負い袋'],['携帯用寝具'],['炊事用具'],['ほくち箱'],['たいまつ',10],['保存食 (1日分)',10],['水袋'],['ロープ / 麻 (50ﾌｨｰﾄ)']],
+  '地下探険家パック':[['背負い袋'],['かなてこ'],['金槌'],['ピトン',10],['たいまつ',10],['ほくち箱'],['保存食 (1日分)',10],['水袋'],['ロープ / 麻 (50ﾌｨｰﾄ)']],
+  '外交官パック':[['櫃'],['地図､巻物入れ',2],['服 (見事な服)'],['インク (1㌉入りビン)'],['ペン'],['ランプ'],['油 (ビン)',2],['紙 (1枚)',5],['香水 (小ビン)'],['封蝋'],['石鹸']],
+  '学者パック':[['背負い袋'],['書物'],['インク (1㌉入りビン)'],['ペン'],['羊皮紙 (1枚)',10],['x:砂を入れた小さな袋'],['x:小さなナイフ']],
+  '芸人パック':[['背負い袋'],['携帯用寝具'],['服 (舞台衣装)',2],['ろうそく',5],['保存食 (1日分)',5],['水袋'],['変装用具']],
+  '泥棒パック':[['背負い袋'],['小さな金属球 (1000個入り袋)'],['x:細ひも 3m'],['ベル'],['ろうそく',5],['かなてこ'],['金槌'],['ピトン',10],['覆い付きランタン'],['油 (ビン)',2],['保存食 (1日分)',5],['ほくち箱'],['水袋'],['ロープ / 麻 (50ﾌｨｰﾄ)']],
+};
+var EQ_PACK_PRICE={'僧侶パック':'19gp','探険家パック':'10gp','地下探険家パック':'12gp','外交官パック':'39gp','学者パック':'40gp','芸人パック':'40gp','泥棒パック':'16gp'};
+var EQ_X_DESC={'聖印':'信仰呪文の発動の焦点具にできる、神の象徴（お守り・紋章・聖遺物箱など）。','秘術焦点具':'秘術呪文の発動の焦点具（オーブ・水晶・杖・ワンドなど）。',
+  'ドルイド用焦点具':'ドルイド呪文の発動の焦点具（ヤドリギの小枝・イチイの杖・トーテムなど）。'};
+var LXB=['w:ライトクロスボウ','g:クロスボウ･ボルト*20'];
+var EQP=k=>[k,['g:'+k]];
+var CLASS_EQUIP={
+  barbarian:[[['グレートアックス',['w:グレートアックス']],['任意の軍用武器1つ',['pick:martial']]],
+    [['ハンドアックス2丁',['w:ハンドアックス*2']],['任意の単純武器1つ',['pick:simple']]],
+    {fixed:['g:探険家パック','w:ジャヴェリン*4']}],
+  bard:[[['レイピア',['w:レイピア']],['ロングソード',['w:ロングソード']],['任意の単純武器1つ',['pick:simple']]],
+    [EQP('外交官パック'),EQP('芸人パック')],
+    [['リュート',['g:リュート']],['他の楽器1つ',['pick:instrument']]],
+    {fixed:['a:レザー','w:ダガー']}],
+  cleric:[[['メイス',['w:メイス']],['ウォーハンマー（要習熟）',['w:ウォーハンマー'],'martial']],
+    [['スケイル・メイル',['a:スケイルメイル']],['レザー・アーマー',['a:レザー']],['チェインメイル（要習熟）',['a:チェインメイル'],'heavy']],
+    [['ライト・クロスボウとボルト20本',LXB],['任意の単純武器1つ',['pick:simple']]],
+    [EQP('僧侶パック'),EQP('探険家パック')],
+    {fixed:['shield','x:聖印']}],
+  druid:[[['木製のシールド',['shield']],['任意の単純武器1つ',['pick:simple']]],
+    [['シミター',['w:シミター']],['任意の単純近接武器1つ',['pick:simpleMelee']]],
+    {fixed:['a:レザー','g:探険家パック','x:ドルイド用焦点具']}],
+  fighter:[[['チェインメイル',['a:チェインメイル']],['レザー・アーマー、ロングボウ、アロー20本',['a:レザー','w:ロングボウ','g:アロー*20']]],
+    [['任意の軍用武器1つとシールド',['pick:martial','shield']],['任意の軍用武器2つ',['pick:martial','pick:martial']]],
+    [['ライト・クロスボウとボルト20本',LXB],['ハンドアックス2丁',['w:ハンドアックス*2']]],
+    [EQP('地下探険家パック'),EQP('探険家パック')]],
+  monk:[[['ショートソード',['w:ショートソード']],['任意の単純武器1つ',['pick:simple']]],
+    [EQP('地下探険家パック'),EQP('探険家パック')],
+    {fixed:['w:ダーツ*10']}],
+  paladin:[[['任意の軍用武器1つと盾',['pick:martial','shield']],['任意の軍用武器2つ',['pick:martial','pick:martial']]],
+    [['ジャヴェリン5本',['w:ジャヴェリン*5']],['任意の単純近接武器1つ',['pick:simpleMelee']]],
+    [EQP('僧侶パック'),EQP('探険家パック')],
+    {fixed:['a:チェインメイル','x:聖印']}],
+  ranger:[[['スケイル・メイル',['a:スケイルメイル']],['レザー・アーマー',['a:レザー']]],
+    [['ショートソード2振り',['w:ショートソード*2']],['任意の単純近接武器2つ',['pick:simpleMelee','pick:simpleMelee']]],
+    [EQP('地下探険家パック'),EQP('探険家パック')],
+    {fixed:['w:ロングボウ','g:矢筒','g:アロー*20']}],
+  rogue:[[['レイピア',['w:レイピア']],['ショートソード',['w:ショートソード']]],
+    [['ショートボウとアロー20本入りの矢筒',['w:ショートボウ','g:矢筒','g:アロー*20']],['ショートソード',['w:ショートソード']]],
+    [EQP('泥棒パック'),EQP('地下探険家パック'),EQP('探険家パック')],
+    {fixed:['a:レザー','w:ダガー*2','g:盗賊道具']}],
+  sorcerer:[[['ライト・クロスボウとボルト20本',LXB],['任意の単純武器1つ',['pick:simple']]],
+    [['呪文構成要素ポーチ',['g:呪文構成要素ポーチ']],['秘術焦点具',['x:秘術焦点具']]],
+    [EQP('地下探険家パック'),EQP('探険家パック')],
+    {fixed:['w:ダガー*2']}],
+  warlock:[[['ライト・クロスボウとボルト20本',LXB],['任意の単純武器1つ',['pick:simple']]],
+    [['呪文構成要素ポーチ',['g:呪文構成要素ポーチ']],['秘術焦点具',['x:秘術焦点具']]],
+    [EQP('学者パック'),EQP('地下探険家パック')],
+    {fixed:['a:レザー','pick:simple','w:ダガー*2']}],
+  wizard:[[['クオータースタッフ',['w:クオータースタッフ']],['ダガー',['w:ダガー']]],
+    [['呪文構成要素ポーチ',['g:呪文構成要素ポーチ']],['秘術焦点具',['x:秘術焦点具']]],
+    [EQP('学者パック'),EQP('探険家パック')],
+    {fixed:['g:呪文書']}],
+};
+var BG_EQUIP={
+  'イカサマ師':{gp:15,items:['g:服 (見事な服)','g:変装用具','x:詐欺の道具一式|色つきの液体入りの瓶10本、重りを仕込んだサイコロ、印を付けたカード、架空の公爵の印章指輪など、詐欺1種類に使う物','g:ポーチ|ベルトポーチ']},
+  '隠者':{gp:5,items:['g:地図､巻物入れ|研究や祈祷の覚え書きが一杯','x:冬用毛布','g:服 (普通の服)','g:薬草師道具']},
+  '貴族':{gp:25,items:['g:服 (見事な服)','g:印章指輪','x:家系図','g:ポーチ|財布']},
+  'ギルドの職人':{gp:15,items:['tool:tc_bg_1','x:ギルド発行の紹介状','g:服 (旅人の服)','g:ポーチ|ベルトポーチ']},
+  '芸人':{gp:15,items:['tool:tc_bg_1','x:崇拝者からの好意のしるし|恋文、ひとふさの巻き毛、ささいな記念品など','g:服 (舞台衣装)','g:ポーチ|ベルトポーチ']},
+  '賢者':{gp:10,items:['x:黒インクのつぼ','x:羽ペン','x:小さなナイフ','x:死んだ同輩からの手紙|その中の質問に、君はまだ答えられていない','g:服 (普通の服)','g:ポーチ|ベルトポーチ']},
+  '侍祭':{gp:15,items:['x:聖印','x:祈祷書','x:お香*5','x:法衣','g:服 (普通の服)','g:ポーチ|ベルトポーチ']},
+  '犯罪者':{gp:15,items:['g:かなてこ','g:服 (普通の服)|暗い色合いでフード付き','g:ポーチ|ベルトポーチ']},
+  '船乗り':{gp:10,items:['x:ビレイピン|綱留め栓。クラブ相当','g:ロープ / 絹 (50ﾌｨｰﾄ)','x:幸運のお守り|ウサギの足、まん中に穴のあいた小石など','g:服 (普通の服)','g:ポーチ|ベルトポーチ']},
+  '浮浪児':{gp:10,items:['x:小ぶりのナイフ','x:育った町の地図','x:ペットのマウス','x:親を思い出すよすがとなる物','g:服 (普通の服)','g:ポーチ|ベルトポーチ']},
+  '兵士':{gp:10,items:['x:階級章','x:倒した敵の記念品|ダガー、折れた刃、旗の切れ端など','tool:tc_bg_1','g:服 (普通の服)','g:ポーチ|ベルトポーチ']},
+  '辺境育ち':{gp:10,items:['x:杖','g:獣罠','x:仕留めた獣の記念品|皮、頭、角など','g:服 (旅人の服)','g:ポーチ|ベルトポーチ']},
+  '民衆英雄':{gp:10,items:['tool:tc_bg_1','g:シャベル','g:鉄のつぼ|鉄なべ','g:服 (普通の服)','g:ポーチ|ベルトポーチ']},
+};
+// 「道具・楽器・言語」で選んだ名前 → 装備の名前（ゲーム道具は一揃い）
+var TOOL_TO_GEAR={'ダイス':'ダイス一揃い','ゲーム用カード':'トランプ一揃い','ドラゴンチェス':'ドラゴンチェス一揃い','スリードラゴン・アンティ':'スリードラゴン･アンティ一揃い','地図作成道具':'地図作成用品'};
+var gearName=n=>{ if(TOOL_TO_GEAR[n]) return TOOL_TO_GEAR[n]; const d=n.replace(/・/g,'･'); return GEAR_BY_JP[d]?d:(GEAR_BY_JP[n]?n:''); };
+var EQ_PICK_JP={simple:'単純武器',simpleMelee:'単純近接武器',martial:'軍用武器',martialMelee:'軍用近接武器',instrument:'楽器'};
+function eqPickList(cat){
+  if(cat==='instrument') return TOOL_TABLE.instrument.map(t=>t[0]);
+  return WEAPONS.map(w=>w.jp).filter(j=>{ const c=(PHB_WEAPON[j]||[''])[0];
+    return cat==='simple'?c.startsWith('単純'):cat==='simpleMelee'?c==='単純近接武器':cat==='martial'?c.startsWith('軍用'):cat==='martialMelee'?c==='軍用近接武器':false; });
+}
+var equipSel={};                                   // 'クラス:行' → 選んだ番号、'クラス:行:番号:k' → 選んだ武器・楽器
+function eqLines(cls){ return (CLASS_EQUIP[cls]||[]).map(l=>Array.isArray(l)?{opts:l.map(o=>({label:o[0],items:o[1],req:o[2]||''}))}:{fixed:true,opts:[{label:'',items:l.fixed}]}); }
+function eqReqOk(req,cls){ const pr=[cls,$('subrace').value,subclassKey()];
+  if(req==='heavy') return armorProf('heavy',...pr).ok;
+  if(req==='martial') return weaponProf('ウォーハンマー',...pr).ok;
+  return true; }
+function eqChoiceIdx(cls,i,line){ let k=equipSel[cls+':'+i]; if(k==null||!line.opts[k]||!eqReqOk(line.opts[k].req,cls)) k=line.opts.findIndex(o=>eqReqOk(o.req,cls)); return Math.max(0,k); }
+/* 今の選択から、鎧・盾・武器・持ち物（出どころ付き）・所持金を組み立てる */
+function equipResult(){
+  const cls=$('cls').value, bg=$('bg').value, out={armor:'なし',shield:false,weapons:[],items:[],gp:0};
+  const addItem=(name,qty,note,src,gear,desc)=>{ const ex=out.items.find(x=>x.n===name&&x.src===src&&x.note===(note||'')); if(ex) ex.qty+=qty; else out.items.push({n:name,qty,note:note||'',src,gear:!!gear,desc:desc||''}); };
+  const addW=(jp,qty)=>{ const ex=out.weapons.find(w=>w.jp===jp); if(ex) ex.qty+=qty; else { const s=WEAPONS.find(x=>x.jp===jp); if(s) out.weapons.push({custom:false,jp:s.jp,dice:s.dice,dtype:s.dtype,ranged:s.ranged,finesse:s.finesse,vers:s.vers,qty}); } };
+  const tok=(t,src,pickVal)=>{
+    let [body,note]=t.split('|'); let qty=1; const mq=body.match(/\*(\d+)$/); if(mq){ qty=+mq[1]; body=body.slice(0,-mq[0].length); }
+    if(body==='shield'){ out.shield=true; return; }
+    const [k,v]=[body.slice(0,body.indexOf(':')),body.slice(body.indexOf(':')+1)];
+    if(k==='w') addW(v,qty);
+    else if(k==='a') out.armor=v;
+    else if(k==='pick'){ if(!pickVal) return; if(v==='instrument'){ const g=gearName(pickVal); addItem(g||pickVal,1,'',src,!!g); } else addW(pickVal,1); }
+    else if(k==='tool'){ const n=toolSel[v]; if(!n) return; const g=gearName(n); addItem(g||n,1,'',src,!!g); }
+    else if(k==='g'&&EQ_PACKS[v]){ EQ_PACKS[v].forEach(([nm,q])=>{ if(nm.startsWith('x:')) addItem(nm.slice(2),q||1,'',src+'（'+v+'）',false); else addItem(nm,q||1,'',src+'（'+v+'）',!!GEAR_BY_JP[nm]); }); }
+    else if(k==='g') addItem(v,qty,note,src,!!GEAR_BY_JP[v]);
+    else if(k==='x') addItem(v,qty,note,src,false,EQ_X_DESC[v]);
+  };
+  const cj=CLASSES[cls].jp;
+  eqLines(cls).forEach((line,i)=>{ const oi=eqChoiceIdx(cls,i,line), o=line.opts[oi]; let pk=0;
+    o.items.forEach(t=>{ let pv=''; if(t.startsWith('pick:')){ const list=eqPickList(t.slice(5)); pv=equipSel[cls+':'+i+':'+oi+':'+pk]; if(!list.includes(pv)) pv=list[0]; pk++; } tok(t,cj,pv); }); });
+  const B=BG_EQUIP[bg]; if(B){ B.items.forEach(t=>tok(t,'背景：'+bg,'')); out.gp=B.gp; }
+  return out;
+}
+var _eqSig=null;
+// 装備データの名前は Foundry の表記（「ロープ / 麻 (50ﾌｨｰﾄ)」など）なので、見せる時だけ読みやすくする
+var EQ_DISP={'ロープ / 麻 (50ﾌｨｰﾄ)':'麻のロープ（15m）','ロープ / 絹 (50ﾌｨｰﾄ)':'絹のロープ（15m）','服 (普通の服)':'普通の服','服 (旅人の服)':'旅人の服',
+  '服 (見事な服)':'上等な服','服 (舞台衣装)':'舞台衣装','インク (1㌉入りビン)':'インク（1ビン）','油 (ビン)':'油（ビン）','紙 (1枚)':'紙','羊皮紙 (1枚)':'羊皮紙',
+  '地図､巻物入れ':'地図・巻物入れ','小さな金属球 (1000個入り袋)':'金属球の袋（1000個）','香水 (小ビン)':'香水（小ビン）','クロスボウ･ボルト':'クロスボウ・ボルト',
+  'トランプ一揃い':'ゲーム用カード一揃い'};
+var ARMOR_DISP={'レザー':'レザー・アーマー','スタデッドレザー':'スタデッド・レザー・アーマー','パデッド':'パデッド・アーマー','ハイド':'ハイド・アーマー',
+  'チェインシャツ':'チェイン・シャツ','スケイルメイル':'スケイル・メイル','リングメイル':'リング・メイル','チェインメイル':'チェイン・メイル','ハーフプレート':'ハーフプレート・アーマー','スプリント':'スプリント・アーマー','プレート':'プレート・アーマー'};
+function eqDisp(n,qty){
+  if(n==='保存食 (1日分)') return '保存食'+(qty>1?' '+qty+'日分':'1日分');
+  return (EQ_DISP[n]||n).replace(/･/g,'・')+(qty>1?' ×'+qty:'');
+}
+var isAmmo=n=>/アロー|ボルト|ブリット|矢筒|ケース/.test(n);
+/* 持ち物を、見る順に分類する：[見出し, [表示名…]] */
+function eqGroupTitle(src){ const mm=String(src||'').match(/（(.+パック)）$/);
+  return mm?mm[1]+'の中身':String(src||'').startsWith('背景：')?src.replace('背景：','背景（')+'）の品':'クラスの品'; }
+function equipGroups(m){
+  const ar=armorByJp(m.armor), items=window._equipItems||[], G=[];
+  const arm=[]; if(m.armor!=='なし') arm.push((ARMOR_DISP[m.armor]||m.armor)+(ar.stealth?'*':'')); if(m.shield) arm.push('シールド');
+  if(arm.length) G.push(['鎧・盾',arm]);
+  const wp=m.weapons.map(w=>eqDisp(w.custom?(w.name||'武器'):w.jp,w.qty||1)).concat(items.filter(i=>isAmmo(i.n)).map(i=>eqDisp(i.n,i.qty)));
+  if(wp.length) G.push(['武器・矢弾',wp]);
+  const short=it=>it.note&&it.note.length<=8?'（'+it.note+'）':'';
+  const bySrc={}; items.filter(i=>!isAmmo(i.n)).forEach(i=>{ (bySrc[i.src]=bySrc[i.src]||[]).push(eqDisp(i.n,i.qty)+short(i)); });
+  Object.entries(bySrc).forEach(([src,arr])=>G.push([eqGroupTitle(src),arr]));
+  return G;
+}
+function renderEquip(){
+  const cls=$('cls').value, lines=eqLines(cls), box=$('equipChoices');
+  const sig=cls+'|'+lines.map((l,i)=>eqChoiceIdx(cls,i,l)).join(',')+'|'+$('subrace').value+'|'+subclassKey();
+  if(sig!==_eqSig){
+    _eqSig=sig;
+    let h='', n=0;
+    lines.forEach((line,i)=>{ const oi=eqChoiceIdx(cls,i,line), o=line.opts[oi];
+      h+='<div class="eqline"><div class="eqn">'+(line.fixed?'決まった物':'選択 '+(++n))+'</div><div class="eqsel">';
+      if(line.fixed) h+='<div class="eqfix">'+esc(o.items.filter(t=>!t.startsWith('pick:')).map(eqTokLabel).join('、'))+(o.items.some(t=>t.startsWith('pick:'))?'、ほかに下で選ぶ物':'')+'</div>';
+      else h+='<select id="eq_'+i+'" data-eq="'+i+'">'+line.opts.map((x,k)=>'<option value="'+k+'"'+(eqReqOk(x.req,cls)?'':' hidden')+'>('+'abc'[k]+') '+esc(x.label)+'</option>').join('')+'</select>';
+      let pk=0; o.items.forEach(t=>{ if(!t.startsWith('pick:')) return; const cat=t.slice(5), id='eqp_'+i+'_'+pk;
+        h+='<div class="eqpick"><span>'+EQ_PICK_JP[cat]+(o.items.filter(x=>x===t).length>1?'（'+(pk+1)+'つ目）':'')+'</span><select id="'+id+'" data-eqp="'+cls+':'+i+':'+oi+':'+pk+'">'
+          +eqPickList(cat).map(j=>'<option value="'+esc(j)+'">'+esc(j)+'</option>').join('')+'</select></div>'; pk++; });
+      h+='</div></div>'; });
+    box.innerHTML=h;
+    lines.forEach((line,i)=>{ const sel=$('eq_'+i); if(sel){ sel.value=String(eqChoiceIdx(cls,i,line));
+        const dm={}; line.opts.forEach((x,k)=>dm[k]=eqOptDesc(x)); enhanceSelect('eq_'+i,dm); } });
+    box.querySelectorAll('select[data-eqp]').forEach(sel=>{ const list=[...sel.options].map(o=>o.value), v=equipSel[sel.dataset.eqp];
+      sel.value=list.includes(v)?v:list[0];
+      enhanceSelect(sel.id,{},v=>PHB_WEAPON[v]?'wpn:'+v:null); });
+  }
+  const B=BG_EQUIP[$('bg').value];
+  $('equipBg').innerHTML=B?'<b>背景（'+esc($('bg').value)+'）の装備</b>：'+esc(B.items.map(t=>t.startsWith('tool:')?(toolSel[t.slice(5)]||'（Step 4 で選ぶ道具）'):eqTokLabel(t)).join('、'))+'、所持金 '+B.gp+'gp':'背景を選ぶと、背景の装備と所持金が加わります。';
+}
+function eqTokLabel(t){ let [b,note]=t.split('|'); let q=''; const mq=b.match(/\*(\d+)$/); if(mq){ q=mq[1]; b=b.slice(0,-mq[0].length); }
+  if(b==='shield') return 'シールド'; const v=b.slice(b.indexOf(':')+1);
+  const nm=b.startsWith('a:')?(v==='レザー'?'レザー・アーマー':v):b.startsWith('pick:')?'任意の'+EQ_PICK_JP[v]:v;
+  return nm+(q?'×'+q:'')+(note?'（'+note+'）':''); }
+function eqOptDesc(o){ return o.items.map(t=>{ const b=t.split('|')[0].replace(/\*\d+$/,''), v=b.slice(b.indexOf(':')+1);
+    if(b.startsWith('g:')&&EQ_PACKS[v]) return v+'（'+EQ_PACK_PRICE[v]+'）：'+EQ_PACKS[v].map(([n,q])=>n.replace(/^x:/,'')+(q?'×'+q:'')).join('、');
+    return eqTokLabel(t); }).join('\n')+(o.req?'\n※'+(o.req==='heavy'?'重装鎧':'軍用武器')+'に習熟している時だけ選べる':''); }
+/* 組み立てた結果を、今までの入れ物（鎧・盾・武器・持ち物・所持金）に入れる */
+function applyEquip(){
+  if(!CLASS_EQUIP) return;                         // 起動直後（データの定義より前）は何もしない
+  renderEquip();
+  const r=equipResult();
+  if($('armor').value!==r.armor){ $('armor').value=r.armor; touched.ac=false; }
+  $('shield').checked=r.shield;
+  weapons=r.weapons;
+  chosenGear=new Map(); customGear=[];
+  r.items.forEach(it=>{ if(it.gear&&!it.note) chosenGear.set(it.n,(chosenGear.get(it.n)||0)+it.qty); else customGear.push({n:it.n,qty:it.qty,note:it.note,desc:it.desc,gearOf:it.gear?it.n:''}); });
+  ['cp','sp','ep','pp'].forEach(id=>$(id).value=''); $('gp').value=r.gp||'';
+  window._equipItems=r.items;
+}
+function renderEquipViews(D){
+  if(!CLASS_EQUIP) return;
+  $('wpnView').innerHTML=D.weapons.length?D.weapons.map(w=>'<div class="w"><span data-tip="wpn:'+esc(w.name)+'">'+esc(w.name)+((w.qty||1)>1?' ×'+w.qty:'')+(w.prof?'':' <span class="profng">（習熟なし）</span>')+'</span><span class="wd">攻撃 '+sgn(w.atk)+' ／ '+esc(w.dmg)+' '+esc(w.dtype||'')+(w.vers?'（両手 '+esc(w.vers)+'）':'')+'</span></div>').join(''):'<span class="none">なし</span>';
+  const items=window._equipItems||[], groups={};
+  items.forEach(it=>{ (groups[it.src]=groups[it.src]||[]).push(it); });
+  const ar=$('armor').value, ams=[...(ar!=='なし'?[ARMOR_DISP[ar]||ar]:[]),...($('shield').checked?['シールド']:[])];
+  const wps=weapons.map(w=>eqDisp(w.jp,w.qty||1)).concat(items.filter(i=>isAmmo(i.n)).map(i=>eqDisp(i.n,i.qty)));
+  const li=it=>'<li'+(it.gear?' data-tip="gear:'+esc(it.n)+'"':(it.desc?' title="'+esc(it.desc)+'" style="cursor:help"':''))+'>'+esc(eqDisp(it.n,it.qty))+(it.note?' <span class="nt">（'+esc(it.note)+'）</span>':'')+'</li>';
+  const grp={}; items.filter(i=>!isAmmo(i.n)).forEach(i=>{ (grp[i.src]=grp[i.src]||[]).push(i); });
+  const title=src=>{ const mm=src.match(/（(.+パック)）$/); return mm?mm[1]+'の中身':src.startsWith('背景：')?src.replace('背景：','背景（')+'）の品':'クラスの品'; };
+  $('invList').innerHTML='<div class="ig"><div class="ih">鎧・盾</div><div style="font-size:13px">'+esc(ams.join('、')||'なし')+'</div></div>'
+    +'<div class="ig"><div class="ih">武器・矢弾</div><div style="font-size:13px">'+esc(wps.join('、')||'なし')+'</div></div>'
+    +Object.entries(grp).map(([src,arr])=>'<div class="ig"><div class="ih">'+esc(title(src))+'</div><ul>'+arr.map(li).join('')+'</ul></div>').join('')
+    +'<div class="ig"><div class="ih">所持金</div><div style="font-size:13px">'+($('gp').value||0)+' gp</div></div>';
+  $('gearCount').textContent='';
+}
+recompute();                                       // 初期装備のデータができたので、ここで当てはめ直す
+
 function loadSample(){
   $('name').value='灯火のセラ';$('player').value='サンプル';$('cls').value='cleric';$('subrace').value='ヒル・ドワーフ';
-  $('level').value='1'; $('rc_tool').value='鍛冶道具'; customGear=[]; renderCustomGear();   // サンプルは1レベル
+  $('level').value='1'; $('rc_tool').value='鍛冶道具'; customGear=[]; equipSel={}; _eqSig=null;   // サンプルは1レベル、初期装備は (a) ばかり
   $('bg').value='侍祭';$('align').value='秩序にして善';
   const std=[13,10,14,8,15,12];ABIL.forEach((a,i)=>$('base_'+a.k).value=std[i]); // ポイントバイ27点ちょうど
   SKILLS.forEach((s,i)=>$('sk_'+i).value=['看破','宗教','医術','説得'].includes(s.jp)?'1':'0');
