@@ -273,6 +273,8 @@
   .eqline .eqn{font-size:12px;color:var(--muted);padding-top:9px}
   .eqline .eqsel{display:flex;flex-direction:column;gap:6px}
   .eqit{border-bottom:1px dotted var(--muted);cursor:help}
+  .acview{font-size:13px;line-height:1.7}
+  .cg-h .helpbtn{margin-left:6px;width:20px;height:20px;font-size:12px;line-height:18px !important}
   .buybox{border:1px dashed var(--line);border-radius:10px;padding:10px}
   .buypick{display:grid;grid-template-columns:1fr 1.6fr 64px auto;gap:6px;align-items:center}
   .buypick.trk{grid-template-columns:1fr auto}
@@ -557,14 +559,13 @@
       <p class="eyebrow">Step 5</p><h2>初期装備</h2>
       <p class="hint help">PHB の「クラスの初期装備」から選びます。(a)(b) のどちらかを選ぶ行と、「任意の単純武器1つ」のように種類の中から選ぶ欄があります。「要習熟」の物は、習熟している時だけ選べます。背景の装備と所持金は自動で加わります。<br>鎧・盾・武器・持ち物はここで選んだ物で決まります（自由には足せません）。</p>
       <div id="equipChoices"></div>
-      <div class="hint" id="equipBg" style="margin-top:6px"></div>
+      <div id="equipBg"></div>
       <div class="row c2" id="armorRow" style="display:none">
         <div class="field"><label for="armor">鎧</label><select id="armor"></select></div>
         <div class="field"><label style="margin-bottom:8px">盾</label>
           <label class="sk" style="padding:0"><input type="checkbox" id="shield" style="width:17px;height:17px;accent-color:var(--violet);margin-right:8px"> シールド（AC +2）<span id="shieldProf" class="npwarn"></span></label>
         </div>
       </div>
-      <div class="hint" id="acHint"></div>
       <div class="row c3">
         <div class="field"><div class="lblrow"><label for="hp">最大HP</label><button type="button" class="ovr" data-ovr="hp">変更</button></div><input type="number" id="hp" min="1" readonly></div>
         <div class="field"><div class="lblrow"><label for="ac">AC</label><button type="button" class="ovr" data-ovr="ac">変更</button></div><input type="number" id="ac" min="1" readonly></div>
@@ -573,6 +574,8 @@
       <p class="hint help" id="hpHint">HP・AC・速度はルールに基づき自動計算されます（クラス・鎧・能力値から）。</p>
       <h3 class="subh">武器</h3>
       <div class="wlist wview" id="wpnView"></div>
+      <h3 class="subh">防具</h3>
+      <div id="acHint" class="acview"></div>
       <div id="wpnOld" style="display:none">
 
       <p class="hint help">使う武器を選びます。攻撃（命中に足す数字）とダメージは、能力値から自動で計算されます。妙技の武器は【筋力】と【敏捷力】の高い方、遠隔武器は【敏捷力】を使います。<br><span style="color:#2f7a3d">緑</span>は習熟している武器、<span style="color:#b23a3a">赤</span>は習熟していない武器です（攻撃に習熟ボーナスが付きません）。</p>
@@ -580,9 +583,9 @@
       <button class="ghost" id="btnAddWpn" style="margin-top:4px">＋ 武器を追加</button>
       </div>
       <h3 class="subh">追加の持ち物</h3>
-      <p class="hint help">背景の所持金で、PHB 第5章の品物（武器・鎧・盾・冒険用具・道具・楽器など）を何でも買い足せます。分類を選び、品物を選んで「買う」を押します（代金は所持金から引かれます）。買った鎧・盾は予備の持ち物になります（身に着ける鎧・盾は上の初期装備で決まります）。<br>また PHB では、キャラクターを作る時に「珍品奇品」を1つ無料でもらえます。表から選ぶか、d100 で決めます。</p>
+      <p class="hint help">背景の所持金で、PHB 第5章の品物（武器・鎧・盾・冒険用具・道具・楽器など）を何でも買い足せます。分類を選び、品物を選んで「買う」を押します（代金は所持金から引かれます）。買った鎧・盾は予備の持ち物になります（身に着ける鎧・盾は上の初期装備で決まります）。</p>
       <div class="buybox">
-        <div class="cg-h">所持金で買う</div>
+        <div class="cg-h">所持金で買う<span class="helpbtn" data-tip="moneyhelp:">?</span></div>
         <div id="buyMoney" class="buymoney"></div>
         <div class="buypick">
           <select id="buyCat"></select>
@@ -591,10 +594,6 @@
           <button type="button" class="ghost" id="btnBuy">買う</button>
         </div>
         <div id="buyList"></div>
-      </div>
-      <div class="customgear">
-        <div class="cg-h">珍品奇品（1つ・無料）</div>
-        <div class="buypick trk"><select id="trinketSel"></select><button type="button" class="ghost" id="btnTrinketRoll">d100 で決める</button></div>
       </div>
     </section>
 
@@ -2348,6 +2347,11 @@ function tipHtmlFor(tip){
     const o=sel.options[sel.selectedIndex]; return '<div class="tip-h"><b>'+esc(o?o.textContent:'')+'</b></div>'+String(t).split('\n').map(x=>'<p>'+esc(x)+'</p>').join(''); }
   if(kind==='rfeat'){ const f=(window._raceFeatTips||[])[+key]; return f?'<div class="tip-h"><b>'+esc(f.n)+'</b><span>'+esc($('subrace').value)+'</span></div><p>'+esc(f.d)+'</p>':''; }
   if(kind==='feat'){ const f=(window._featTips||[])[+key]; return f?'<div class="tip-h"><b>'+esc(f.n)+'</b><span>'+(f.lv||1)+'レベル</span></div><p>'+esc(f.d)+'</p>':''; }
+  if(kind==='moneyhelp') return '<div class="tip-h"><b>所持金について</b></div>'
+    +'<p><b>所持金は背景で決まる。</b>PHB 第4章の各背景の「装備」に、ポーチに入った所持金が書かれている（貴族 25gp、イカサマ師・ギルドの職人・芸人・侍祭・犯罪者 15gp、賢者・船乗り・浮浪児・兵士・辺境育ち・民衆英雄 10gp、隠者 5gp）。クラスの初期装備には所持金は含まれない。</p>'
+    +'<p><b>通貨の換算</b>（PHB 第5章「標準的な交換レート」）</p>'
+    +'<p>1pp（プラチナ貨）＝ 10gp<br>1gp（金貨）＝ 2ep ＝ 10sp ＝ 100cp<br>1ep（エレクトラム貨）＝ 5sp<br>1sp（銀貨）＝ 10cp（銅貨）</p>'
+    +'<p>買い物の代金は所持金から引かれ、残りは gp・sp・cp に分けて表示する（おつりは両替したものとする）。</p>';
   if(kind==='eqtok') return eqTokTipHtml(key);
   if(kind==='eqopt') return eqOptTipHtml(key);
   if(kind==='help'){ const c=$(key); return c?'<div class="helptip">'+[...c.querySelectorAll('.help')].map(e=>'<p>'+e.innerHTML+'</p>').join('')+'</div>':''; }
@@ -3523,7 +3527,7 @@ function makerState(withImages){
     if(STATE_SKIP.has(el.id)||el.type==='file'||/^(l1_|wpick_|tc_|eq_|eqp_)/.test(el.id)) return;
     if(el.type==='checkbox') checks[el.id]=el.checked; else fields[el.id]=el.value;
   });
-  const st={v:2,fields,checks,l1sel:_l1sel,touched,weapons,spells:[...chosenSpells],gear:[...chosenGear],customGear,toolSel,equipSel,extraBuy,trinket};
+  const st={v:2,fields,checks,l1sel:_l1sel,touched,weapons,spells:[...chosenSpells],gear:[...chosenGear],customGear,toolSel,equipSel,extraBuy};
   if(withImages) st.images={portrait:images.portrait&&{name:images.portrait.name,data:images.portrait.dataURI},
                             token:images.token&&{name:images.token.name,data:images.token.dataURI}};
   return st;
@@ -3542,7 +3546,7 @@ function applyMakerState(st){
   const setF=()=>{ Object.entries(F).forEach(([id,v])=>{ const el=$(id); if(el&&el.type!=='checkbox'&&el.type!=='file') el.value=v; });
                    Object.entries(C).forEach(([id,v])=>{ const el=$(id); if(el) el.checked=!!v; }); };
   _l1sel=Object.fromEntries(Object.entries(st.l1sel||{}).map(([k,v])=>[k,renameSpell(v)])); _l1sig=null; _spellSig=null; toolSel=Object.assign({},st.toolSel||{}); _toolSig=null; equipSel=Object.assign({},st.equipSel||{}); _eqSig=null;
-  extraBuy=(st.extraBuy||[]).map(x=>Object.assign({},x)); trinket=String(st.trinket||'');
+  extraBuy=(st.extraBuy||[]).map(x=>Object.assign({},x));
   setF(); recompute();                              // まずクラス・種族・レベルで画面を組み立てる
   touched=Object.assign({hp:false,ac:false,speed:false},st.touched||{});
   weapons=(st.weapons||[]).map(w=>Object.assign({},w)); renderWeapons();
@@ -3765,7 +3769,6 @@ function equipResult(){
     if(b.k==='w') addW(b.n,q);
     else if(b.k==='p'&&EQ_PACKS[b.n]) EQ_PACKS[b.n].forEach(([nm,c])=>{ const x=nm.startsWith('x:'); addItem(x?nm.slice(2):nm,(c||1)*q,'','追加の持ち物（購入）',!x&&!!GEAR_BY_JP[nm]); });
     else { const g=GEAR_BY_JP[b.n]; addItem(b.n,q,g&&(g.c==='防具'||g.c==='盾')?'予備':'','追加の持ち物（購入）',!!g); } });
-  if(trinket) addItem(trinket,1,'珍品奇品','珍品奇品',false,'PHB 第5章「珍品奇品」表の品（キャラクター作成時に1つ無料）');
   out.cp=Math.max(0,(out.gp||0)*100-buyCostCp());
   return out;
 }
@@ -3784,7 +3787,7 @@ function eqDisp(n,qty){
 var isAmmo=n=>/アロー|ボルト|ブリット|矢筒|ケース/.test(n);
 /* 持ち物を、見る順に分類する：[見出し, [表示名…]] */
 function eqGroupTitle(src){ src=String(src||'');
-  if(src==='追加の持ち物（購入）'||src==='珍品奇品') return '追加の持ち物';
+  if(src==='追加の持ち物（購入）') return '追加の持ち物';
   if(src.startsWith('背景：')) return src.replace('背景：','背景（')+'）の品';
   return 'クラスの装備'; }
 var EQ_GROUP_ORDER=['クラスの装備','背景','追加の持ち物'];
@@ -3823,7 +3826,7 @@ function renderEquip(){
       enhanceSelect(sel.id,{},v=>PHB_WEAPON[v]?'wpn:'+v:null); });
   }
   const B=BG_EQUIP[$('bg').value];
-  $('equipBg').innerHTML=B?'<b>背景（'+esc($('bg').value)+'）の装備</b>：'+B.items.map(t=>t.startsWith('tool:')?'<span class="eqit" data-tip="eqtok:'+esc(t)+'">'+esc(toolSel[t.slice(5)]||'（Step 4 で選ぶ道具）')+'</span>':eqTokSpans([t])).join('、')+'、所持金 '+B.gp+'gp':'背景を選ぶと、背景の装備と所持金が加わります。';
+  $('equipBg').innerHTML=B?'<div class="eqline"><div class="eqn">背景の装備<br>（'+esc($('bg').value)+'）</div><div class="eqfix">'+B.items.map(t=>t.startsWith('tool:')?'<span class="eqit" data-tip="eqtok:'+esc(t)+'">'+esc(toolSel[t.slice(5)]||'（Step 4 で選ぶ道具）')+'</span>':eqTokSpans([t])).join('、')+'、所持金 '+B.gp+'gp</div></div>':'<p class="hint" style="margin:0">背景を選ぶと、背景の装備と所持金が加わります。</p>';
 }
 /* 初期装備の品ひとつの説明（マウスオーバー用）。t は 'w:メイス' 'a:スケイルメイル' 'g:探険家パック' など */
 function eqTokTipHtml(t){
@@ -3852,16 +3855,15 @@ function eqOptTipHtml(key){
 function eqTokSpans(items){ return items.map(t=>'<span class="eqit" data-tip="eqtok:'+esc(t)+'">'+esc(eqTokLabel(t))+'</span>').join('、'); }
 function eqTokLabel(t){ let [b,note]=t.split('|'); let q=''; const mq=b.match(/\*(\d+)$/); if(mq){ q=mq[1]; b=b.slice(0,-mq[0].length); }
   if(b==='shield') return 'シールド'; const v=b.slice(b.indexOf(':')+1);
-  const nm=b.startsWith('a:')?(v==='レザー'?'レザー・アーマー':v):b.startsWith('pick:')?'任意の'+EQ_PICK_JP[v]:v;
+  const nm=b.startsWith('a:')?(v==='レザー'?'レザー・アーマー':v):b.startsWith('pick:')?'任意の'+EQ_PICK_JP[v]:(EQ_DISP[v]||v).replace(/･/g,'・');
   return nm+(q?'×'+q:'')+(note?'（'+note+'）':''); }
 function eqOptDesc(o){ return o.items.map(t=>{ const b=t.split('|')[0].replace(/\*\d+$/,''), v=b.slice(b.indexOf(':')+1);
     if(b.startsWith('g:')&&EQ_PACKS[v]) return v+'（'+EQ_PACK_PRICE[v]+'）：'+EQ_PACKS[v].map(([n,q])=>n.replace(/^x:/,'')+(q?'×'+q:'')).join('、');
     return eqTokLabel(t); }).join('\n')+(o.req?'\n※'+(o.req==='heavy'?'重装鎧':'軍用武器')+'に習熟している時だけ選べる':''); }
 /* ===== 追加の持ち物 =====
    extraBuy：背景の所持金で買う物 [{k:'w'|'g', n, qty}]（PHB の武器・冒険用具・道具・楽器。鎧・盾・パックは除く）
-   trinket：珍品奇品（PHB 第5章の表から1つ、無料） */
-var extraBuy=[], trinket='';
-var TRINKETS=["ミイラ化したゴブリンの手", "月光の下でほのかに光るクリスタルの欠片", "未知の土地で造られた金貨", "未知の言語で書かれた日記", "決して光沢の褪せない真鍮の指輪", "ガラス製の古びたチェスの駒", "6の目の代わりに髑髏の印がついた骨製のダイス2つ", "悪夢じみたクリーチャーの小像；これを近くに置いて寝ると不気味な夢を見る", "ミイラ化したエルフの指が4本吊るされた縄のネックレス", "見知らぬ土地の1区画の不動産譲渡証書", "未知の素材でできた重さ30g（1オンス）のブロック", "針が何本も刺さった布製の人形", "未知の獣の歯", "ドラゴンのものと思しき巨大な鱗", "鮮やかな緑色の羽", "君の顔が描かれた古い占い用のカード", "中で煙がたゆたうガラスの球体", "明るい赤色の殻を持つ重さ0.5kg（1ポンド）の卵", "泡を噴き出すパイプ", "保存液に奇妙な肉塊が浮かぶガラス容器", "君の子供時代にぼんやりと聞き覚えのある曲を演奏するノーム製の小さなオルゴール", "すまし顔のハーフリングの木製の小像", "奇妙なルーンがエッチングされた真鍮の球体", "極彩色の石の円盤", "銀製の大鴉の小像", "人型生物の歯が47本入った袋（うち1本は腐っている）", "触れると常に暖かい黒曜石の欠片", "飾り気のない革紐にドラゴンの骨ばった鉤爪を吊るしたネックレス", "古靴下1組", "インク、チョーク、黒鉛、その他何を使っても書き込めない白紙の本", "五芒星型の銀のバッジ", "親戚の持ち物だったナイフ", "切った爪が詰まったガラスの小瓶", "直方体状の金属製の装置；一方の端に小さな杯型の金属部品が2つ付いており、濡れると火花が散る", "ヒューマン用の大きさのスパンコール白手袋1つ", "小さなポケットが100個ついたチョッキ", "重さが0の小さな石のブロック", "ゴブリンの小さな肖像画の下書き", "空なのに開けると香水の薫りがするガラスの小瓶", "君以外には石炭に見える宝石", "古い旗の一部だった布きれ", "無くなった軍隊の階級章", "鳴らすための“舌”が無い銀製の小さな鐘", "機械仕掛けのカナリアが入ったノーム製のランプ", "下に無数の足がついているかのような彫刻を施した小さな箱", "透明なガラス瓶に入ったスプライトの死体", "開けられる場所が見当たらない金属の缶；中に液体、砂、蜘蛛、または割れたガラスが詰まっているような音がする（内容物は君が選ぶこと）", "中に水が詰まったガラスの球体；その水中でからくり細工の金魚が泳いでいる", "柄にMの字が刻印された銀のスプーン", "金色の木材製の呼子笛", "手の平ほどの大きさの甲虫の死骸", "おもちゃの兵隊2名、うち1人は頭がない", "大小さまざまなボタンが詰まった小さな箱", "火のつかないろうそく", "扉の無い小さな檻", "古びた鍵", "解読不能な宝の地図", "壊れた剣の柄", "ウサギの足（幸運のお守り）", "ガラス製の目玉", "醜い人物を模したカメオ細工", "コイン大の銀の髑髏", "雪花石膏（アラバスター）製の仮面", "ひどい悪臭を放つ粘着性のピラミッド型のお香", "被って寝ると幸せな夢が見られるナイトキャップ", "骨製のまきびし1つ", "レンズの無い金の片眼鏡（モノクル）のフレーム", "各面が別の色に塗られた一辺2.5cm（1インチ）の立方体", "クリスタル製のドアノブ", "ピンクの粉末が詰まった小さな包み", "2枚の羊皮紙に音符で記された美しい歌の断片", "本物の涙で造られた銀色の涙滴型のイヤリング", "人々が苦しむ光景をぞっとするほど写実的に描いた卵の殻", "広げると猫の寝姿が描いてある扇", "骨製のパイプ一式", "マナーとエチケットの本の中に挟まれた四葉のクローバー", "複雑な機械仕掛けが描かれた羊皮紙", "優美な剣の鞘；この鞘に合う剣が見つかったことはない", "殺人事件が起きたパーティの招待状", "中心に鼠の頭がエッチングされた真鍮の五芒星", "強力な大魔道士の名前が刺繍された紫色のハンカチ", "寺院か城塞らしき建物の間取り図の半分", "折りたたまれた布きれ；広げると上品な帽子に変わる", "遥か遠方の都市にある銀行の預金証書", "7つのページが失われている日記帳", "表面に“夢”と刻まれた、銀製で空っぽのかぎタバコ入れ", "未知の神を奉ずる鉄製の聖印", "伝説的な英雄の栄枯盛衰を語る書物；最後の章が欠けている", "ドラゴンの血が入った小瓶", "エルフ造りの太古の矢", "決して曲がらない針", "ドワーフ造りの精巧なブローチ", "空のワイン瓶；きれいなラベルに「ワイン魔道士醸造所 赤竜潰し 331422-W」とある", "極彩色の釉薬で彩られたモザイク・タイル", "石化したマウス（ハツカネズミ）", "竜の髑髏の下で2本の骨が交差した模様の黒い海賊旗", "小さな機械仕掛けの蟹または蜘蛛；見張っていないと勝手に動き出す", "ラードの詰まったガラスの壺；ラベルには「グリフィン・グリース」とある", "体の両端に頭がある生きた芋虫が入った、底面は陶器製で他の面は木製の箱", "金属製の骨壺に入った英雄の遺灰"];
+ */
+var extraBuy=[];
 var BUY_SKIP_CATS=['装備パック'];
 function priceCp(str){ const m=String(str||'').replace(/,/g,'').match(/([\d.]+)\s*(cp|sp|ep|gp|pp)/); if(!m) return 0;
   return Math.round(parseFloat(m[1])*({cp:1,sp:10,ep:50,gp:100,pp:1000})[m[2]]); }
@@ -3893,15 +3895,12 @@ function renderExtras(){
   $('buyMoney').classList.toggle('ng',left<0);
   $('buyMoney').innerHTML='<span class="bm-l">残りの所持金</span><span class="bm-v">'+(left<0?coinText(-left)+' 足りません':coinText(left))+'</span>'
     +'<span class="bm-d">背景の所持金 '+coinText(st)+(cost?' − 買い物 '+coinText(cost):'（まだ何も買っていません）')+'</span>';
-  const ts=$('trinketSel'); ts.value=TRINKETS.includes(trinket)?trinket:''; if(ts._dd) ts._dd.refresh();
 }
 function initExtras(){
   $('buyCat').innerHTML=buyCats().map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
-  $('trinketSel').innerHTML='<option value="">（もらわない）</option>'+TRINKETS.map((t,i)=>'<option value="'+esc(t)+'">'+String(i+1).padStart(2,'0')+'　'+esc(t)+'</option>').join('');
   fillBuyItems();
   enhanceSelect('buyCat',{});
   enhanceSelect('buyItem',{},v=>{ const i=v.indexOf('|'); return buyTip(v.slice(0,i),v.slice(i+1)); });
-  enhanceSelect('trinketSel',{});
   $('buyCat').addEventListener('change',fillBuyItems);
   $('btnBuy').addEventListener('click',()=>{ const v=$('buyItem').value; if(!v) return; const i=v.indexOf('|'), k=v.slice(0,i), n=v.slice(i+1), it=buyItem(k,n); if(!it) return;
     const q=Math.max(1,parseInt($('buyQty').value)||1);
@@ -3913,8 +3912,6 @@ function initExtras(){
     if(startCp()-buyCostCp()<0&&b.qty>old){ b.qty=old; toast('所持金が足りません'); }
     markDirtySafe(); recompute(); });
   $('buyList').addEventListener('click',e=>{ const i=e.target.dataset.bdel; if(i==null) return; extraBuy.splice(+i,1); markDirtySafe(); recompute(); });
-  $('trinketSel').addEventListener('change',()=>{ trinket=$('trinketSel').value; markDirtySafe(); recompute(); });
-  $('btnTrinketRoll').addEventListener('click',()=>{ const r=1+Math.floor(Math.random()*100); trinket=TRINKETS[r-1]; toast('d100 → '+r+'：'+trinket); markDirtySafe(); recompute(); });
 }
 function markDirtySafe(){ try{ if(typeof markDirty==='function') markDirty(); }catch(e){} }
 if(document.getElementById('buyCat')) initExtras();
@@ -3953,7 +3950,7 @@ recompute();                                       // 初期装備のデータ�
 
 function loadSample(){
   $('name').value='灯火のセラ';$('player').value='サンプル';$('cls').value='cleric';$('subrace').value='ヒル・ドワーフ';
-  $('level').value='1'; $('rc_tool').value='鍛冶道具'; customGear=[]; equipSel={}; _eqSig=null; extraBuy=[]; trinket='';   // サンプルは1レベル、初期装備は (a) ばかり
+  $('level').value='1'; $('rc_tool').value='鍛冶道具'; customGear=[]; equipSel={}; _eqSig=null; extraBuy=[];   // サンプルは1レベル、初期装備は (a) ばかり
   $('bg').value='侍祭';$('align').value='秩序にして善';
   const std=[13,10,14,8,15,12];ABIL.forEach((a,i)=>$('base_'+a.k).value=std[i]); // ポイントバイ27点ちょうど
   SKILLS.forEach((s,i)=>$('sk_'+i).value=['看破','宗教','医術','説得'].includes(s.jp)?'1':'0');
