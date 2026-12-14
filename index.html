@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D&D キャラ工房 — DMコンソール・Foundry VTT用キャラクター作成</title>
+<title>D&D キャラ工房 — DMコンソール用キャラクター作成</title>
 <style>
   :root{
     --paper:#efe9dc;--card:#f8f4ec;--ink:#29242f;--muted:#574f42;
@@ -272,6 +272,19 @@
   .eqline{display:grid;grid-template-columns:5.5em 1fr;gap:8px;align-items:start;margin-bottom:8px}
   .eqline .eqn{font-size:12px;color:var(--muted);padding-top:9px}
   .eqline .eqsel{display:flex;flex-direction:column;gap:6px}
+  .eqit{border-bottom:1px dotted var(--muted);cursor:help}
+  .buybox{border:1px dashed var(--line);border-radius:10px;padding:10px}
+  .buyres{max-height:220px;overflow:auto;margin-top:6px}
+  .buyres:empty{display:none}
+  .buyres .br{display:flex;align-items:center;gap:8px;padding:4px 6px;border-bottom:1px solid var(--line-soft);font-size:13px}
+  .buyres .br .bn{flex:1}.buyres .br .bc{color:var(--muted);font-size:11.5px}.buyres .br .bp{font-family:var(--mono);font-size:12px;min-width:60px;text-align:right}
+  .buyres .br.ng{opacity:.45}
+  #buyList .bi,#exList .bi{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}
+  #buyList .bi .bn,#exList .bi .bn{flex:1;font-weight:700}#buyList .bi input,#exList .bi input{width:64px}
+  #buyList:not(:empty){margin-top:8px;border-top:1px solid var(--line-soft);padding-top:6px}
+  .buymoney{font-size:13px;margin-top:6px}.buymoney .ng{color:#b23a3a;font-weight:700}
+  .smallbtn{padding:2px 8px;font-size:12px;border-radius:7px}
+  #tip .tip-sec+.tip-sec{border-top:1px dashed var(--line-soft);margin-top:6px;padding-top:6px}
   .eqline .eqfix{font-size:13px;padding-top:8px;line-height:1.6}
   .eqpick{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
   .wview .w{display:grid;grid-template-columns:1fr auto;gap:8px;border-bottom:1px dotted var(--line-soft);padding:5px 0}
@@ -540,6 +553,19 @@
       <p class="hint help">PHB の「クラスの初期装備」から選びます。(a)(b) のどちらかを選ぶ行と、「任意の単純武器1つ」のように種類の中から選ぶ欄があります。「要習熟」の物は、習熟している時だけ選べます。背景の装備と所持金は自動で加わります。<br>鎧・盾・武器・持ち物はここで選んだ物で決まります（自由には足せません）。</p>
       <div id="equipChoices"></div>
       <div class="hint" id="equipBg" style="margin-top:6px"></div>
+      <h3 class="subh">初期装備にない物を持ち込む</h3>
+      <p class="hint help">背景の所持金で、PHB 第5章の武器・冒険用具・道具・楽器を買って持ち込めます（代金は所持金から引かれます。鎧と盾は上の初期装備で決めます）。<br>思い出の品など一覧にない物は「その他の持ち込み品」に書きます。こちらは<b>DMの許可が要る品</b>として印が付きます。</p>
+      <div class="buybox">
+        <input type="text" id="buyFilter" placeholder="買う物を探す（例：たいまつ、ダガー、ロープ）" autocomplete="off">
+        <div id="buyResults" class="buyres"></div>
+        <div id="buyList"></div>
+        <div id="buyMoney" class="buymoney"></div>
+      </div>
+      <div class="customgear">
+        <div class="cg-h">その他の持ち込み品（DMの許可が要る品）</div>
+        <div class="cg-add"><input type="text" id="exName" placeholder="品名（例：母の形見のペンダント）"><input type="number" id="exQty" min="1" value="1" title="数"><input type="text" id="exNote" placeholder="メモ（どんな物か）"><button type="button" class="ghost" id="btnExAdd">追加</button></div>
+        <div id="exList" style="margin-top:6px"></div>
+      </div>
       <div class="row c2" id="armorRow" style="display:none">
         <div class="field"><label for="armor">鎧</label><select id="armor"></select></div>
         <div class="field"><label style="margin-bottom:8px">盾</label>
@@ -700,7 +726,6 @@
       <div class="export">
         <div class="exporterr" id="exportErrors" hidden></div>
         <button class="btn-export" id="btnDmc">DMコンソール用に書き出す（.json）</button>
-        <button class="btn-sheet" id="btnExport">Foundry用に書き出す（.json）</button>
         <button class="btn-sheet" id="btnSheet">PDFキャラクターシートを書き出す（印刷）</button>
       </div>
     </div>
@@ -2310,10 +2335,12 @@ function tipHtmlFor(tip){
   if(kind==='ddopt'){ const i=key.indexOf('|'), sel=$(key.slice(0,i)), v=key.slice(i+1); if(!sel||!sel._descMap) return '';
     const t=sel._descMap[v]; if(!t) return ''; const o=[...sel.options].find(x=>x.value===v);
     return '<div class="tip-h"><b>'+esc(o?o.textContent:v)+'</b></div>'+String(t).split('\n').map(x=>'<p>'+esc(x)+'</p>').join(''); }
-  if(kind==='cdesc'){ const sel=$(key); if(!sel||!sel._descMap) return ''; const t=sel._descMap[sel.value]; if(!t) return '';
+  if(kind==='cdesc'){ const sel=$(key); if(!sel||!sel._descMap) return ''; const it=sel._infoTip&&sel._infoTip(sel.value); if(it) return tipHtmlFor(it); const t=sel._descMap[sel.value]; if(!t) return '';
     const o=sel.options[sel.selectedIndex]; return '<div class="tip-h"><b>'+esc(o?o.textContent:'')+'</b></div>'+String(t).split('\n').map(x=>'<p>'+esc(x)+'</p>').join(''); }
   if(kind==='rfeat'){ const f=(window._raceFeatTips||[])[+key]; return f?'<div class="tip-h"><b>'+esc(f.n)+'</b><span>'+esc($('subrace').value)+'</span></div><p>'+esc(f.d)+'</p>':''; }
   if(kind==='feat'){ const f=(window._featTips||[])[+key]; return f?'<div class="tip-h"><b>'+esc(f.n)+'</b><span>'+(f.lv||1)+'レベル</span></div><p>'+esc(f.d)+'</p>':''; }
+  if(kind==='eqtok') return eqTokTipHtml(key);
+  if(kind==='eqopt') return eqOptTipHtml(key);
   if(kind==='help'){ const c=$(key); return c?'<div class="helptip">'+[...c.querySelectorAll('.help')].map(e=>'<p>'+e.innerHTML+'</p>').join('')+'</div>':''; }
   return kind==='spell'?spellTipHtml(key):kind==='wpn'?weaponTipHtml(key):kind==='gear'?gearTipHtml(key):kind==='armor'?armorTipHtml(key):'';
 }
@@ -2408,7 +2435,7 @@ function enhanceSelect(id, descMap, infoTip){   // infoTip(value)→'wpn:名前'
     else if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const a=list.querySelector('.dd-opt.active'); if(a)pick(a.dataset.value); }
     else if(e.key==='Escape'){ e.preventDefault(); close(); }
   });
-  sel._descMap=descMap; btn.dataset.tip='cdesc:'+id;      // 選んでいる項目にマウスを乗せても説明が出る
+  sel._descMap=descMap; sel._infoTip=infoTip; btn.dataset.tip='cdesc:'+id;      // 選んでいる項目にマウスを乗せても説明が出る
   sel._dd={refresh}; refresh();
 }
 function refreshDropdowns(){ DD_IDS.forEach(id=>{ const s=$(id); if(s&&s._dd) s._dd.refresh(); }); }
@@ -3138,7 +3165,7 @@ function bindAll(){
     }
   });
   $('gearFilter').addEventListener('input',filterGear);
-  $('btnExport').addEventListener('click',doExport);
+  if($('btnExport')) $('btnExport').addEventListener('click',doExport);
   $('level').addEventListener('change',()=>{ _spellSig=null; _l1sig=null; touched.hp=false; recompute(); });
   $('btnDmc').addEventListener('click',doExportDmc);
   $('btnSheet').addEventListener('click',exportSheet);
@@ -3164,6 +3191,7 @@ function exportProblems(){
     if(new Set(vals).size<vals.length) P.push(['profBox','同じ道具・楽器・言語を2回選んでいます。別のものを選んでください。']);
     const known=['共通語',...(m.subrace!=='—'?raceLangs():[])];
     sl.filter(x=>x.g[0]==='lang'&&known.includes(toolSel[x.id])).forEach(x=>P.push(['profBox','「'+toolSel[x.id]+'」は種族で既に話せます。別の言語を選んでください。'])); }
+  if(startCp()-buyCostCp()<0) P.push(['buyMoney','持ち込みの買い物が所持金を超えています。数を減らすか取り消してください。']);
   const rem=pbRemain();
   if(rem>0) P.push(['abilGrid','能力値のポイントがあと '+rem+' 点残っています（27点を使い切ってください）。']);
   if(rem<0) P.push(['abilGrid','能力値のポイントが '+(-rem)+' 点多すぎます。']);
@@ -3486,7 +3514,7 @@ function makerState(withImages){
     if(STATE_SKIP.has(el.id)||el.type==='file'||/^(l1_|wpick_|tc_|eq_|eqp_)/.test(el.id)) return;
     if(el.type==='checkbox') checks[el.id]=el.checked; else fields[el.id]=el.value;
   });
-  const st={v:2,fields,checks,l1sel:_l1sel,touched,weapons,spells:[...chosenSpells],gear:[...chosenGear],customGear,toolSel,equipSel};
+  const st={v:2,fields,checks,l1sel:_l1sel,touched,weapons,spells:[...chosenSpells],gear:[...chosenGear],customGear,toolSel,equipSel,extraBuy,extraFree};
   if(withImages) st.images={portrait:images.portrait&&{name:images.portrait.name,data:images.portrait.dataURI},
                             token:images.token&&{name:images.token.name,data:images.token.dataURI}};
   return st;
@@ -3505,6 +3533,7 @@ function applyMakerState(st){
   const setF=()=>{ Object.entries(F).forEach(([id,v])=>{ const el=$(id); if(el&&el.type!=='checkbox'&&el.type!=='file') el.value=v; });
                    Object.entries(C).forEach(([id,v])=>{ const el=$(id); if(el) el.checked=!!v; }); };
   _l1sel=Object.fromEntries(Object.entries(st.l1sel||{}).map(([k,v])=>[k,renameSpell(v)])); _l1sig=null; _spellSig=null; toolSel=Object.assign({},st.toolSel||{}); _toolSig=null; equipSel=Object.assign({},st.equipSel||{}); _eqSig=null;
+  extraBuy=(st.extraBuy||[]).map(x=>Object.assign({},x)); extraFree=(st.extraFree||[]).map(x=>Object.assign({},x));
   setF(); recompute();                              // まずクラス・種族・レベルで画面を組み立てる
   touched=Object.assign({hp:false,ac:false,speed:false},st.touched||{});
   weapons=(st.weapons||[]).map(w=>Object.assign({},w)); renderWeapons();
@@ -3534,7 +3563,7 @@ async function importJsonFile(file){
   let o; try{ o=JSON.parse(await file.text()); }catch(e){ toast('JSON ファイルとして読めませんでした'); return; }
   if(!o||typeof o!=='object'){ toast('読み込めない形式です'); return; }
   const isDmc=o.format===DMC_FORMAT, isActor=o.type==='character'&&o.system, isDraft=o.format===DRAFT_FORMAT;
-  if(!isDmc&&!isActor&&!isDraft){ toast('このツールで書き出した JSON（途中保存・DMコンソール用・Foundry用）を選んでください'); return; }
+  if(!isDmc&&!isActor&&!isDraft){ toast('このツールで書き出した JSON（途中保存・DMコンソール用）を選んでください'); return; }
   const st=(isDmc||isDraft)?o.maker_state:(o.flags&&o.flags['dnd-koma-maker']&&o.flags['dnd-koma-maker'].state);
   if(st&&st.fields){
     applyMakerState(st);
@@ -3723,6 +3752,9 @@ function equipResult(){
   eqLines(cls).forEach((line,i)=>{ const oi=eqChoiceIdx(cls,i,line), o=line.opts[oi]; let pk=0;
     o.items.forEach(t=>{ let pv=''; if(t.startsWith('pick:')){ const list=eqPickList(t.slice(5)); pv=equipSel[cls+':'+i+':'+oi+':'+pk]; if(!list.includes(pv)) pv=list[0]; pk++; } tok(t,cj,pv); }); });
   const B=BG_EQUIP[bg]; if(B){ B.items.forEach(t=>tok(t,'背景：'+bg,'')); out.gp=B.gp; }
+  (extraBuy||[]).forEach(b=>{ if(b.k==='w') addW(b.n,b.qty||1); else addItem(b.n,b.qty||1,'','持ち込み（購入）',!!GEAR_BY_JP[b.n]); });
+  (extraFree||[]).forEach(g=>addItem(g.n,g.qty||1,g.note||'','持ち込み（DMの許可が要る品）',false,'DMの許可が要る持ち込み品'+(g.note?'：'+g.note:'')));
+  out.cp=Math.max(0,(out.gp||0)*100-buyCostCp());
   return out;
 }
 var _eqSig=null;
@@ -3739,7 +3771,8 @@ function eqDisp(n,qty){
 }
 var isAmmo=n=>/アロー|ボルト|ブリット|矢筒|ケース/.test(n);
 /* 持ち物を、見る順に分類する：[見出し, [表示名…]] */
-function eqGroupTitle(src){ const mm=String(src||'').match(/（(.+パック)）$/);
+function eqGroupTitle(src){ if(String(src).startsWith('持ち込み')) return src==='持ち込み（購入）'?'持ち込んだ品（購入）':'持ち込んだ品（DMの許可が要る）';
+  const mm=String(src||'').match(/（(.+パック)）$/);
   return mm?mm[1]+'の中身':String(src||'').startsWith('背景：')?src.replace('背景：','背景（')+'）の品':'クラスの品'; }
 function equipGroups(m){
   const ar=armorByJp(m.armor), items=window._equipItems||[], G=[];
@@ -3760,7 +3793,7 @@ function renderEquip(){
     let h='', n=0;
     lines.forEach((line,i)=>{ const oi=eqChoiceIdx(cls,i,line), o=line.opts[oi];
       h+='<div class="eqline"><div class="eqn">'+(line.fixed?'決まった物':'選択 '+(++n))+'</div><div class="eqsel">';
-      if(line.fixed) h+='<div class="eqfix">'+esc(o.items.filter(t=>!t.startsWith('pick:')).map(eqTokLabel).join('、'))+(o.items.some(t=>t.startsWith('pick:'))?'、ほかに下で選ぶ物':'')+'</div>';
+      if(line.fixed) h+='<div class="eqfix">'+eqTokSpans(o.items.filter(t=>!t.startsWith('pick:')))+(o.items.some(t=>t.startsWith('pick:'))?'、ほかに下で選ぶ物':'')+'</div>';
       else h+='<select id="eq_'+i+'" data-eq="'+i+'">'+line.opts.map((x,k)=>'<option value="'+k+'"'+(eqReqOk(x.req,cls)?'':' hidden')+'>('+'abc'[k]+') '+esc(x.label)+'</option>').join('')+'</select>';
       let pk=0; o.items.forEach(t=>{ if(!t.startsWith('pick:')) return; const cat=t.slice(5), id='eqp_'+i+'_'+pk;
         h+='<div class="eqpick"><span>'+EQ_PICK_JP[cat]+(o.items.filter(x=>x===t).length>1?'（'+(pk+1)+'つ目）':'')+'</span><select id="'+id+'" data-eqp="'+cls+':'+i+':'+oi+':'+pk+'">'
@@ -3768,14 +3801,39 @@ function renderEquip(){
       h+='</div></div>'; });
     box.innerHTML=h;
     lines.forEach((line,i)=>{ const sel=$('eq_'+i); if(sel){ sel.value=String(eqChoiceIdx(cls,i,line));
-        const dm={}; line.opts.forEach((x,k)=>dm[k]=eqOptDesc(x)); enhanceSelect('eq_'+i,dm); } });
+        const dm={}; line.opts.forEach((x,k)=>dm[k]=eqOptDesc(x)); enhanceSelect('eq_'+i,dm,v=>'eqopt:'+cls+'|'+i+'|'+v); } });
     box.querySelectorAll('select[data-eqp]').forEach(sel=>{ const list=[...sel.options].map(o=>o.value), v=equipSel[sel.dataset.eqp];
       sel.value=list.includes(v)?v:list[0];
       enhanceSelect(sel.id,{},v=>PHB_WEAPON[v]?'wpn:'+v:null); });
   }
   const B=BG_EQUIP[$('bg').value];
-  $('equipBg').innerHTML=B?'<b>背景（'+esc($('bg').value)+'）の装備</b>：'+esc(B.items.map(t=>t.startsWith('tool:')?(toolSel[t.slice(5)]||'（Step 4 で選ぶ道具）'):eqTokLabel(t)).join('、'))+'、所持金 '+B.gp+'gp':'背景を選ぶと、背景の装備と所持金が加わります。';
+  $('equipBg').innerHTML=B?'<b>背景（'+esc($('bg').value)+'）の装備</b>：'+B.items.map(t=>t.startsWith('tool:')?'<span class="eqit" data-tip="eqtok:'+esc(t)+'">'+esc(toolSel[t.slice(5)]||'（Step 4 で選ぶ道具）')+'</span>':eqTokSpans([t])).join('、')+'、所持金 '+B.gp+'gp':'背景を選ぶと、背景の装備と所持金が加わります。';
 }
+/* 初期装備の品ひとつの説明（マウスオーバー用）。t は 'w:メイス' 'a:スケイルメイル' 'g:探険家パック' など */
+function eqTokTipHtml(t){
+  const b=String(t).split('|')[0].replace(/\*\d+$/,''), note=String(t).split('|')[1]||'';
+  if(b==='shield') return '<div class="tip-h"><b>シールド</b><span>盾</span></div>'+pTags(PHB_ARMOR_TEXT['盾']||'');
+  const k=b.slice(0,b.indexOf(':')), v=b.slice(b.indexOf(':')+1);
+  if(k==='w') return weaponTipHtml(v);
+  if(k==='a') return armorTipHtml(v);
+  if(k==='g'&&EQ_PACKS[v]) return '<div class="tip-h"><b>'+esc(v)+'</b><span>'+esc(EQ_PACK_PRICE[v]||'')+'</span></div><div class="tip-meta">装備品パック（中身をまとめて受け取る）</div><p>'
+    +esc(EQ_PACKS[v].map(([n,q])=>eqDisp(n.replace(/^x:/,''),q||1)).join('、'))+'</p>';
+  if(k==='g') return gearTipHtml(v)||'<div class="tip-h"><b>'+esc(eqDisp(v,1))+'</b></div>'+(note?'<p>'+esc(note)+'</p>':'');
+  if(k==='x') return '<div class="tip-h"><b>'+esc(v)+'</b></div><p>'+esc(EQ_X_DESC[v]||note||'（PHBに説明のない品物）')+'</p>';
+  if(k==='pick') return '<div class="tip-h"><b>任意の'+esc(EQ_PICK_JP[v]||v)+'</b></div><p>すぐ下の欄で1つ選ぶ。</p>';
+  if(k==='tool'){ const n=toolSel[v]; if(!n) return '<div class="tip-h"><b>道具・楽器</b></div><p>Step 4 の「道具・楽器・言語の種類を選ぶ」で選んだ物になる。</p>';
+    const g=gearName(n); return (g&&gearTipHtml(g))||'<div class="tip-h"><b>'+esc(n)+'</b></div>'; }
+  return '';
+}
+/* 選択肢ひとつ（'クラス|行|番号'）に入っている品の説明をまとめて */
+function eqOptTipHtml(key){
+  const [cls,i,k]=key.split('|'), line=(eqLines(cls)||[])[+i], o=line&&line.opts[+k]; if(!o) return '';
+  return '<div class="tip-h"><b>('+'abc'[+k]+') '+esc(o.label)+'</b></div>'
+    +(o.req?'<p class="profng">※'+(o.req==='heavy'?'重装鎧':'軍用武器')+'に習熟している時だけ選べる</p>':'')
+    +o.items.map(eqTokTipHtml).filter(Boolean).map(h=>'<div class="tip-sec">'+h+'</div>').join('');
+}
+/* 品の並び（決まった物・背景の装備）を、1つずつ説明の出る形に */
+function eqTokSpans(items){ return items.map(t=>'<span class="eqit" data-tip="eqtok:'+esc(t)+'">'+esc(eqTokLabel(t))+'</span>').join('、'); }
 function eqTokLabel(t){ let [b,note]=t.split('|'); let q=''; const mq=b.match(/\*(\d+)$/); if(mq){ q=mq[1]; b=b.slice(0,-mq[0].length); }
   if(b==='shield') return 'シールド'; const v=b.slice(b.indexOf(':')+1);
   const nm=b.startsWith('a:')?(v==='レザー'?'レザー・アーマー':v):b.startsWith('pick:')?'任意の'+EQ_PICK_JP[v]:v;
@@ -3783,6 +3841,63 @@ function eqTokLabel(t){ let [b,note]=t.split('|'); let q=''; const mq=b.match(/\
 function eqOptDesc(o){ return o.items.map(t=>{ const b=t.split('|')[0].replace(/\*\d+$/,''), v=b.slice(b.indexOf(':')+1);
     if(b.startsWith('g:')&&EQ_PACKS[v]) return v+'（'+EQ_PACK_PRICE[v]+'）：'+EQ_PACKS[v].map(([n,q])=>n.replace(/^x:/,'')+(q?'×'+q:'')).join('、');
     return eqTokLabel(t); }).join('\n')+(o.req?'\n※'+(o.req==='heavy'?'重装鎧':'軍用武器')+'に習熟している時だけ選べる':''); }
+/* ===== 初期装備にない物の持ち込み =====
+   extraBuy：所持金で買う物 [{k:'w'|'g', n, qty}]（PHB の武器・冒険用具・道具・楽器。鎧・盾・パックは除く）
+   extraFree：その他の持ち込み品 [{n, qty, note}]（DMの許可が要る品） */
+var extraBuy=[], extraFree=[];
+var BUY_SKIP_CATS=['防具','盾','装備パック'];
+function priceCp(str){ const m=String(str||'').replace(/,/g,'').match(/([\d.]+)\s*(cp|sp|ep|gp|pp)/); if(!m) return 0;
+  return Math.round(parseFloat(m[1])*({cp:1,sp:10,ep:50,gp:100,pp:1000})[m[2]]); }
+function buyCatalog(){
+  if(window._buyCat) return window._buyCat;
+  const L=[];
+  Object.entries(PHB_WEAPON).forEach(([jp,a])=>L.push({k:'w',n:jp,cat:a[0],cp:priceCp(a[1]),price:a[1]}));
+  GEAR.filter(g=>!BUY_SKIP_CATS.includes(g.c)).forEach(g=>{ const p=gearPrice(g); L.push({k:'g',n:g.n,cat:g.c,cp:priceCp(p),price:p}); });
+  return window._buyCat=L.filter(x=>x.cp>0);
+}
+function buyItem(k,n){ return buyCatalog().find(x=>x.k===k&&x.n===n); }
+function buyCostCp(){ return extraBuy.reduce((a,b)=>{ const it=buyItem(b.k,b.n); return a+(it?it.cp*(b.qty||1):0); },0); }
+function coinText(cp){ const g=Math.floor(cp/100), sv=Math.floor(cp%100/10), c=cp%10;
+  return [g?g+'gp':'',sv?sv+'sp':'',c?c+'cp':''].filter(Boolean).join(' ')||'0gp'; }
+function startCp(){ const B=BG_EQUIP[$('bg').value]; return B?B.gp*100:0; }
+function renderBuyResults(){
+  const q=$('buyFilter').value.trim().toLowerCase().replace(/・/g,'･'), box=$('buyResults');
+  if(!q){ box.innerHTML=''; return; }
+  const left=startCp()-buyCostCp();
+  const hit=buyCatalog().filter(x=>(x.n+' '+x.cat).toLowerCase().replace(/・/g,'･').includes(q)).slice(0,40);
+  box.innerHTML=hit.length?hit.map(x=>'<div class="br'+(x.cp>left?' ng':'')+'" data-tip="'+(x.k==='w'?'wpn:':'gear:')+esc(x.n)+'"><span class="bn">'+esc(eqDisp(x.n,1))+' <span class="bc">'+esc(x.cat)+'</span></span><span class="bp">'+esc(coinText(x.cp))+'</span>'
+    +'<button type="button" class="ghost smallbtn" data-buy="'+x.k+'|'+esc(x.n)+'"'+(x.cp>left?' disabled title="所持金が足りません"':'')+'>買う</button></div>').join('')
+    :'<div class="hint" style="padding:4px 6px">見つかりません（鎧・盾は上の初期装備で選びます）</div>';
+}
+function renderExtras(){
+  $('buyList').innerHTML=extraBuy.map((b,i)=>{ const it=buyItem(b.k,b.n); return '<div class="bi" data-i="'+i+'"><span class="bn" data-tip="'+(b.k==='w'?'wpn:':'gear:')+esc(b.n)+'">'+esc(eqDisp(b.n,1))+'</span>'
+    +'<span class="bc" style="color:var(--muted);font-size:12px">'+esc(it?coinText(it.cp):'')+' ×</span><input type="number" min="1" value="'+(b.qty||1)+'" data-bq="'+i+'" aria-label="数"><button type="button" class="ghost smallbtn" data-bdel="'+i+'">取り消す</button></div>'; }).join('');
+  const st=startCp(), cost=buyCostCp(), left=st-cost;
+  $('buyMoney').innerHTML=extraBuy.length?'所持金 '+coinText(st)+' − 買い物 '+coinText(cost)+' ＝ 残り <b'+(left<0?' class="ng"':'')+'>'+(left<0?'足りません（'+coinText(-left)+'不足）':coinText(left))+'</b>':'所持金 '+coinText(st)+'（背景の装備）';
+  $('exList').innerHTML=extraFree.map((g,i)=>'<div class="bi"><span class="bn">'+esc(g.n)+'</span><input type="number" min="1" value="'+(g.qty||1)+'" data-xq="'+i+'" aria-label="数"><span style="flex:1.2;color:var(--muted);font-size:12px">'+esc(g.note||'')+'</span><button type="button" class="ghost smallbtn" data-xdel="'+i+'">消す</button></div>').join('');
+  renderBuyResults();
+}
+function initExtras(){
+  $('buyFilter').addEventListener('input',renderBuyResults);
+  $('buyResults').addEventListener('click',e=>{ const b=e.target.closest('[data-buy]'); if(!b||b.disabled) return;
+    const [k,...r]=b.dataset.buy.split('|'), n=r.join('|'), it=buyItem(k,n); if(!it) return;
+    if(it.cp>startCp()-buyCostCp()){ toast('所持金が足りません'); return; }
+    const ex=extraBuy.find(x=>x.k===k&&x.n===n); if(ex) ex.qty=(ex.qty||1)+1; else extraBuy.push({k,n,qty:1});
+    markDirtySafe(); recompute(); });
+  $('buyList').addEventListener('change',e=>{ const i=e.target.dataset.bq; if(i==null) return; const b=extraBuy[+i]; if(!b) return;
+    const old=b.qty||1; b.qty=Math.max(1,parseInt(e.target.value)||1);
+    if(startCp()-buyCostCp()<0&&b.qty>old){ b.qty=old; toast('所持金が足りません'); }
+    markDirtySafe(); recompute(); });
+  $('buyList').addEventListener('click',e=>{ const i=e.target.dataset.bdel; if(i==null) return; extraBuy.splice(+i,1); markDirtySafe(); recompute(); });
+  $('btnExAdd').addEventListener('click',()=>{ const n=$('exName').value.trim(); if(!n){ toast('品名を入れてください'); $('exName').focus(); return; }
+    extraFree.push({n,qty:Math.max(1,parseInt($('exQty').value)||1),note:$('exNote').value.trim()});
+    $('exName').value=''; $('exQty').value='1'; $('exNote').value=''; markDirtySafe(); recompute(); });
+  $('exName').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('btnExAdd').click(); } });
+  $('exList').addEventListener('change',e=>{ const i=e.target.dataset.xq; if(i==null) return; const g=extraFree[+i]; if(g){ g.qty=Math.max(1,parseInt(e.target.value)||1); markDirtySafe(); recompute(); } });
+  $('exList').addEventListener('click',e=>{ const i=e.target.dataset.xdel; if(i==null) return; extraFree.splice(+i,1); markDirtySafe(); recompute(); });
+}
+function markDirtySafe(){ try{ if(typeof markDirty==='function') markDirty(); }catch(e){} }
+if(document.getElementById('buyFilter')) initExtras();
 /* 組み立てた結果を、今までの入れ物（鎧・盾・武器・持ち物・所持金）に入れる */
 function applyEquip(){
   if(!CLASS_EQUIP) return;                         // 起動直後（データの定義より前）は何もしない
@@ -3793,7 +3908,8 @@ function applyEquip(){
   weapons=r.weapons;
   chosenGear=new Map(); customGear=[];
   r.items.forEach(it=>{ if(it.gear&&!it.note) chosenGear.set(it.n,(chosenGear.get(it.n)||0)+it.qty); else customGear.push({n:it.n,qty:it.qty,note:it.note,desc:it.desc,gearOf:it.gear?it.n:''}); });
-  ['cp','sp','ep','pp'].forEach(id=>$(id).value=''); $('gp').value=r.gp||'';
+  ['cp','sp','ep','pp'].forEach(id=>$(id).value=''); { const c=r.cp||0; $('gp').value=Math.floor(c/100)||''; $('sp').value=Math.floor(c%100/10)||''; $('cp').value=c%10||''; }
+  if($('buyList')) renderExtras();
   window._equipItems=r.items;
 }
 function renderEquipViews(D){
@@ -3805,18 +3921,18 @@ function renderEquipViews(D){
   const wps=weapons.map(w=>eqDisp(w.jp,w.qty||1)).concat(items.filter(i=>isAmmo(i.n)).map(i=>eqDisp(i.n,i.qty)));
   const li=it=>'<li'+(it.gear?' data-tip="gear:'+esc(it.n)+'"':(it.desc?' title="'+esc(it.desc)+'" style="cursor:help"':''))+'>'+esc(eqDisp(it.n,it.qty))+(it.note?' <span class="nt">（'+esc(it.note)+'）</span>':'')+'</li>';
   const grp={}; items.filter(i=>!isAmmo(i.n)).forEach(i=>{ (grp[i.src]=grp[i.src]||[]).push(i); });
-  const title=src=>{ const mm=src.match(/（(.+パック)）$/); return mm?mm[1]+'の中身':src.startsWith('背景：')?src.replace('背景：','背景（')+'）の品':'クラスの品'; };
+  const title=eqGroupTitle;
   $('invList').innerHTML='<div class="ig"><div class="ih">鎧・盾</div><div style="font-size:13px">'+esc(ams.join('、')||'なし')+'</div></div>'
     +'<div class="ig"><div class="ih">武器・矢弾</div><div style="font-size:13px">'+esc(wps.join('、')||'なし')+'</div></div>'
     +Object.entries(grp).map(([src,arr])=>'<div class="ig"><div class="ih">'+esc(title(src))+'</div><ul>'+arr.map(li).join('')+'</ul></div>').join('')
-    +'<div class="ig"><div class="ih">所持金</div><div style="font-size:13px">'+($('gp').value||0)+' gp</div></div>';
+    +'<div class="ig"><div class="ih">所持金</div><div style="font-size:13px">'+coinText((+$('gp').value||0)*100+(+$('sp').value||0)*10+(+$('cp').value||0))+'</div></div>';
   $('gearCount').textContent='';
 }
 recompute();                                       // 初期装備のデータができたので、ここで当てはめ直す
 
 function loadSample(){
   $('name').value='灯火のセラ';$('player').value='サンプル';$('cls').value='cleric';$('subrace').value='ヒル・ドワーフ';
-  $('level').value='1'; $('rc_tool').value='鍛冶道具'; customGear=[]; equipSel={}; _eqSig=null;   // サンプルは1レベル、初期装備は (a) ばかり
+  $('level').value='1'; $('rc_tool').value='鍛冶道具'; customGear=[]; equipSel={}; _eqSig=null; extraBuy=[]; extraFree=[];   // サンプルは1レベル、初期装備は (a) ばかり
   $('bg').value='侍祭';$('align').value='秩序にして善';
   const std=[13,10,14,8,15,12];ABIL.forEach((a,i)=>$('base_'+a.k).value=std[i]); // ポイントバイ27点ちょうど
   SKILLS.forEach((s,i)=>$('sk_'+i).value=['看破','宗教','医術','説得'].includes(s.jp)?'1':'0');
